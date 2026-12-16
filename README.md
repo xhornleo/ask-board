@@ -26,21 +26,21 @@
 ## 页面交互预览
 
 ### 1. 全景总览 · 居中白纸简历与左右对称手写便签
-![全景总览](./assets/screenshots/01_overview.png)
+![全景总览](https://cdn.jsdelivr.net/gh/xhornleo/ask-board@main/assets/screenshots/01_overview.png)
 
 ### 2. 单题聚焦 · Apple Pencil 朱红圈画直击简历锚点
-![单题聚焦](./assets/screenshots/02_focus_pencil_circle.png)
+![单题聚焦](https://cdn.jsdelivr.net/gh/xhornleo/ask-board@main/assets/screenshots/02_focus_pencil_circle.png)
 
 ### 3. 1→2→3 追问树展开与私密小抄自动避让弹窗
-![三层追问树与私密小抄](./assets/screenshots/03_branch_tree_and_info.png)
+![三层追问树与私密小抄](https://cdn.jsdelivr.net/gh/xhornleo/ask-board@main/assets/screenshots/03_branch_tree_and_info.png)
 
 ### 4. 简历顶部折叠速判卡展开
-![顶部折叠速判卡](./assets/screenshots/04_verdict_card_expanded.png)
+![顶部折叠速判卡](https://cdn.jsdelivr.net/gh/xhornleo/ask-board@main/assets/screenshots/04_verdict_card_expanded.png)
 
 ### 5. 原生英文与西语多语种支持
 | English · 40 min 完整一面 | Español · 20 min 电话快筛 |
 | :---: | :---: |
-| ![English Ask Board](./assets/screenshots/05_demo_english_board.png) | ![Spanish Ask Board](./assets/screenshots/06_demo_spanish_board.png) |
+| ![English Ask Board](https://cdn.jsdelivr.net/gh/xhornleo/ask-board@main/assets/screenshots/05_demo_english_board.png) | ![Spanish Ask Board](https://cdn.jsdelivr.net/gh/xhornleo/ask-board@main/assets/screenshots/06_demo_spanish_board.png) |
 
 ---
 
