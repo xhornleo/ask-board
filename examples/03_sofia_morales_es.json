@@ -1,0 +1,226 @@
+{
+  "meta": {
+    "lang": "es",
+    "candidateName": "Sofía Morales",
+    "role": "Product Manager · Contenido y Social",
+    "interviewDuration": "20 min",
+    "date": "2026-12-16",
+    "boardTitle": "Sofía Morales · Filtro Rápido 20 min · Ask Board"
+  },
+  "verdict": {
+    "badge": "Filtro cauteloso",
+    "badgeTone": "caution",
+    "headline": "Cuatro años estables con fuerte ejecución en monetización híbrida, pero sin experiencia en IA ni mercados de alto CPI.",
+    "strengths": [
+      "Cuatro años continuos en la misma empresa lanzando de 0 a 1 una app de microdramas + voz social",
+      "Experiencia real combinando compras in-app, anuncios y suscripciones, más diseño integral de analítica"
+    ],
+    "risks": [
+      "Sin experiencia práctica en chat con IA, diseño de prompts ni control de costes de inferencia",
+      "Trayectoria centrada en salas de voz del Sudeste Asiático, lejos de EE. UU. y Europa Occidental"
+    ],
+    "comparison": "Muy sólida en ejecución y estabilidad frente a perfiles rotativos, pero requiere validar rapidez de adaptación a IA.",
+    "passRule": "Avanza: Demuestra criterio propio sobre productos de IA conversacional y encaje realista para rol mid-level.",
+    "failRule": "Descarta: Depende de mecánicas de regalos en salas grupales y desconoce dinámicas de suscripción en mercados occidentales."
+  },
+  "resume": {
+    "name": "Sofía Morales",
+    "subtitle": "Product Manager · Entretenimiento Digital y Social",
+    "contacts": ["Madrid / Remoto", "4 años de experiencia", "ES / EN fluido", "sofia.demo@example.com"],
+    "summary": "Product Manager con 4 años construyendo productos móviles de contenido corto y social de 0 a 1. Especializada en conversión de consumo a interacción, modelos híbridos de monetización y analítica de eventos.",
+    "sections": [
+      {
+        "title": "Experiencia Profesional",
+        "entries": [
+          {
+            "org": "Chispa Digital Studios",
+            "role": "Product Manager · ReelVoice (Microdramas + Voz Social)",
+            "period": "2022.07 – Actualidad",
+            "tags": ["Contenido + Social", "Monetización híbrida", "0 a 1"],
+            "bullets": [
+              "Conversión de contenido a interacción: Diseñó la arquitectura del flujo principal y elevó la {{anchor:q1|{{hl:strength:q1|conversión de microdrama a chat social del 10% al 28%}}}} con +24% de tiempo en sesión.",
+              "Modelo híbrido de ingresos: Implementó {{anchor:q2|{{hl:strength:q2|compras in-app, anuncios recompensados y suscripción}}}} logrando ROI 1.2 en el primer mes y 2.3% de pago.",
+              "Dinámicas de retención: Lanzó clanes, misiones en pareja y rankings semanales elevando los ingresos diarios un 28%."
+            ]
+          },
+          {
+            "org": "Chispa Digital Studios",
+            "role": "Product Manager · EchoRoom (Salas de Voz)",
+            "period": "2022.07 – 2024.08",
+            "tags": ["Sudeste Asiático", "Salas de voz", "Analítica TA"],
+            "bullets": [
+              "Activación de nuevos usuarios: Rediseñó salas de bienvenida y regalos interactivos en {{anchor:q3|{{hl:risk:q3|mercados emergentes subiendo la retención D1 un 8%}}}} y los ingresos un 19%.",
+              "Sistema de datos: {{anchor:q4|{{hl:strength:q4|Diseñó el esquema completo de eventos de analítica}}}} para embudos de entrada, retención y pago."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Formación y Herramientas",
+        "entries": [
+          {
+            "org": "Universidad Costa Azul · Ingeniería en Redes",
+            "role": "Grado universitario",
+            "period": "2018.09 – 2022.06",
+            "tags": ["Inglés profesional", "Figma", "Axure", "A/B Testing"],
+            "bullets": [
+              "Herramientas: Figma, Axure, embudos A/B y {{anchor:q5|{{hl:risk:q5|uso de IA conversacional para documentación y prototipos}}}}."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "stage": "Conversión",
+      "minutes": 4,
+      "side": "right",
+      "anchorId": "q1",
+      "anchorLabel": "Conversión 10% → 28%",
+      "levels": [
+        {
+          "level": 1,
+          "question": "¿Qué gancho concreto disparó el salto del 10% al 28% hacia el chat?",
+          "info": {
+            "anchor": "Principal logro del CV: puente de consumo pasivo a interacción.",
+            "benchmark": "Separar diseño emocional inteligente de popups intrusivos con recompensas vacías.",
+            "passCue": "Detalla el momento exacto del cliffhanger, la entrada contextual y pruebas A/B.",
+            "warnCue": "Solo ofreció monedas gratis para forzar clics en la pestaña social."
+          }
+        },
+        {
+          "level": 2,
+          "question": "De esos usuarios que pasaron al chat, ¿cuántos seguían activos al día 7?",
+          "info": {
+            "anchor": "Comprueba rigor de retención real frente a métricas de vanidad.",
+            "benchmark": "Una buena PM mide retención D7 del tráfico derivado, no solo el primer clic.",
+            "passCue": "Comparte la caída real y los ajustes posteriores para sostener el hábito.",
+            "warnCue": "Nunca midió la retención posterior de ese embudo."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "stage": "Monetización",
+      "minutes": 4,
+      "side": "left",
+      "anchorId": "q2",
+      "anchorLabel": "IAP + anuncios + suscripción",
+      "levels": [
+        {
+          "level": 1,
+          "question": "Al mezclar anuncios y suscripción, ¿cómo evitaste ahuyentar a los pagadores?",
+          "info": {
+            "anchor": "Experiencia más transferible del CV: monetización híbrida.",
+            "benchmark": "Segmentar anuncios recompensados para usuarios gratuitos y proteger la inmersión del suscriptor.",
+            "passCue": "Explica límites de frecuencia por cohorte y propuesta clara para quitar anuncios.",
+            "warnCue": "Mostraba intersticiales agresivos a todos sin segmentación."
+          }
+        },
+        {
+          "level": 2,
+          "question": "¿En qué países corrió ReelVoice y cuál era el CPI promedio?",
+          "info": {
+            "anchor": "Verifica si el ROI 1.2 se logró en mercados baratos o de alto CPI.",
+            "benchmark": "Escalar con CPI de $0.30 cambia por completo frente a $3–$4 en EE. UU. o Europa.",
+            "passCue": "Conoce el CPI por región y cómo condiciona la estrategia de precios.",
+            "warnCue": "Desconoce por completo costes de adquisición y solo entrega pantallas."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "stage": "Mercados",
+      "minutes": 4,
+      "side": "right",
+      "anchorId": "q3",
+      "anchorLabel": "Mercados emergentes y salas",
+      "levels": [
+        {
+          "level": 1,
+          "question": "En Europa o EE. UU., sin clanes ni regalos grupales, ¿cómo retendrías?",
+          "info": {
+            "anchor": "Evaluación clave de flexibilidad fuera de su zona de confort.",
+            "benchmark": "Audiencias occidentales valoran privacidad, narrativa personal y valor claro.",
+            "passCue": "Deja atrás rankings grupales y propone progresión individual y valor de contenido.",
+            "warnCue": "Insiste en replicar medallas VIP y batallas de clanes."
+          }
+        },
+        {
+          "level": 2,
+          "question": "¿Has trabajado directamente leyendo reseñas y feedback real de usuarios angloparlantes?",
+          "info": {
+            "anchor": "Valida sensibilidad real hacia el mercado internacional.",
+            "benchmark": "Necesario para detectar fricciones culturales en copy y tono.",
+            "passCue": "Cita aprendizajes concretos de reseñas o entrevistas con usuarios.",
+            "warnCue": "Depende totalmente de traducciones indirectas sin contacto con usuarios."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "stage": "Datos y rol",
+      "minutes": 4,
+      "side": "left",
+      "anchorId": "q4",
+      "anchorLabel": "Esquema completo de analítica",
+      "levels": [
+        {
+          "level": 1,
+          "question": "Cuéntame una vez en que los datos desmontaron tu hipótesis inicial.",
+          "info": {
+            "anchor": "Confirma pensamiento analítico genuino más allá de redactar eventos.",
+            "benchmark": "Las PM basadas en datos recuerdan al detalle sus experimentos fallidos.",
+            "passCue": "Narra hipótesis, sorpresa en métricas y pivote que mejoró el resultado.",
+            "warnCue": "No recuerda ningún fallo; afirma que todo funcionó a la primera."
+          }
+        },
+        {
+          "level": 2,
+          "question": "En estos cuatro años, ¿llevabas ejecución individual o liderabas métricas de equipo?",
+          "info": {
+            "anchor": "Calibración rápida de seniority y alcance real.",
+            "benchmark": "Evita contratar un perfil de ejecución para una posición de liderazgo completo.",
+            "passCue": "Describe con honestidad su alcance y coordinación con ingeniería y diseño.",
+            "warnCue": "Atribuye logros de toda la compañía como liderazgo propio sin respaldo."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "stage": "Criterio IA",
+      "minutes": 4,
+      "side": "right",
+      "anchorId": "q5",
+      "anchorLabel": "Uso de IA conversacional",
+      "levels": [
+        {
+          "level": 1,
+          "question": "¿Qué apps de acompañamiento o historias con IA usas y qué les falla hoy?",
+          "info": {
+            "anchor": "Pregunta decisiva en filtro rápido para un perfil sin experiencia previa en IA.",
+            "benchmark": "Incluso sin construirlo antes, una buena PM detecta pérdida de memoria y respuestas robóticas.",
+            "passCue": "Analiza productos concretos con observaciones agudas de retención y tono.",
+            "warnCue": "Solo usa IA para resumir documentos y no conoce el espacio de consumo."
+          }
+        },
+        {
+          "level": 2,
+          "question": "¿Qué buscas en tu próximo rol en ubicación, disponibilidad y rango salarial?",
+          "info": {
+            "anchor": "Cierre ágil del filtro de 20 minutos para decidir pase a segunda ronda.",
+            "benchmark": "Validar encaje operativo y salarial sin fricción.",
+            "passCue": "Expectativas claras, realistas y motivación genuina por el producto.",
+            "warnCue": "Desalineación fuerte en modalidad o expectativa salarial."
+          }
+        }
+      ]
+    }
+  ]
+}

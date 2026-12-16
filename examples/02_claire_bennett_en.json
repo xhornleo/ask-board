@@ -1,0 +1,411 @@
+{
+  "meta": {
+    "lang": "en",
+    "candidateName": "Claire Bennett",
+    "role": "Senior Global Strategy PM",
+    "interviewDuration": "40 min",
+    "date": "2026-12-16",
+    "boardTitle": "Claire Bennett · Senior Global Strategy PM · Ask Board"
+  },
+  "verdict": {
+    "badge": "Strong Invite",
+    "badgeTone": "strong",
+    "headline": "Trilingual growth and monetization strategist with $220K weekly AI event impact and deep SQL/attribution rigor.",
+    "strengths": [
+      "Owned live monetization events, creator incentives, and ranking strategy for a global AI character app ($220K in 7 days)",
+      "Hands-on with SQL, Python, A/B testing, AppsFlyer attribution, and Vibe Coding prototypes",
+      "Fluent across English, Mandarin, and Korean with proven community growth in North America and East Asia"
+    ],
+    "risks": [
+      "Recent two roles lasted ~14 months each; probe job-change rationale and long-term commitment",
+      "Strongest wins occurred on established traffic platforms; test true 0-to-1 cold-start instincts",
+      "Heavy reliance on UGC creator ecosystems and leaderboards; check transferability to lean PGC subscriptions"
+    ],
+    "comparison": "Stronger analytical depth and cross-region fluency than ops-first peers; verify full-stack team ownership.",
+    "passRule": "Advance: Clearly explains net LTV impact beyond short-term leaderboard spikes and adapts cleanly to lean 0-to-1 launch.",
+    "failRule": "Pass: Relies solely on whale-driven leaderboard bursts or requires large existing traffic to create lift."
+  },
+  "resume": {
+    "name": "Claire Bennett",
+    "subtitle": "Senior Global Product Manager · Growth & Monetization · AI & Gaming",
+    "contacts": ["London / Remote", "4+ yrs Global PM", "EN / ZH / KO", "SQL & Python", "claire.demo@example.com"],
+    "summary": "4+ years leading global monetization, creator ecosystems, and recommendation strategy across North America, East Asia, and Southeast Asia. Known for shifting ranking objectives from clicks to revenue and retention while building full-funnel BI dashboards.",
+    "sections": [
+      {
+        "title": "Work Experience",
+        "entries": [
+          {
+            "org": "Aurora Mind Labs",
+            "role": "Senior Product Manager · Global Strategy (AI Character Chat)",
+            "period": "2025.04 – Present",
+            "tags": ["AI Companion", "US & East Asia", "Monetization & Ranking"],
+            "bullets": [
+              "Live Monetization Events: Led 0-to-1 leaderboard event design and iteration, generating {{anchor:q1|{{hl:strength:q1|$220K revenue in 7 days and +280% new characters}}}}.",
+              "Creator Incentive Engine: Built a revenue-linked creator payout program delivering {{anchor:q2|{{hl:risk:q2|$260K monthly theme revenue and $65K weekly promos}}}} with custom BI attribution.",
+              "Feed Ranking Overhaul: Added revenue-per-mille and depth metrics to {{anchor:q3|{{hl:strength:q3|shift feed ranking from CTR to revenue and retention}}}}.",
+              "Lifecycle Messaging: Owned in-app inbox architecture and VIP feedback monitoring dashboards."
+            ]
+          },
+          {
+            "org": "HarborPlay Interactive",
+            "role": "Global Growth Product Manager · Social Gaming",
+            "period": "2024.02 – 2025.03",
+            "tags": ["Southeast Asia", "Viral Loops", "AppsFlyer"],
+            "bullets": [
+              "Social Monetization Loops: Revamped interactive gifting loops, lifting {{anchor:q4|{{hl:strength:q4|channel messages 2.1x and gift conversion +68%}}}} while raising session length 52%.",
+              "Referral Acquisition: Launched squad invites and timed referral challenges achieving {{anchor:q5|{{hl:risk:q5|+32% new users at sub-$0.35 CPI and 460% ROI}}}} with D1 K-factor above 2.8.",
+              "Attribution Infrastructure: Defined warehouse event schemas and unified AppsFlyer UA-to-LTV dashboards."
+            ]
+          },
+          {
+            "org": "Northstar Games",
+            "role": "Global Community Product Manager",
+            "period": "2022.10 – 2024.01",
+            "tags": ["US & Europe", "Organic Community"],
+            "bullets": [
+              "Organic Share Mechanic: Launched an {{anchor:q6|{{hl:strength:q6|AI co-photo character share flow for Western players}}}} driving organic social discovery.",
+              "Community Growth: Scaled multi-channel hubs across 3 titles to 280K weekly visits and 140K+ followers."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Education & Skills",
+        "entries": [
+          {
+            "org": "Westbridge University · M.A. Comparative Literature",
+            "role": "B.A. Korean Studies & Business · 2015.09 – 2019.06",
+            "period": "2020.03 – 2022.08",
+            "tags": ["Interactive Narrative Research", "GPA 3.9/4.0", "Trilingual"],
+            "bullets": [
+              "Data & Prototyping: {{anchor:q7|{{hl:strength:q7|SQL, Python, full-funnel A/B testing, and Vibe Coding}}}} alongside Figma and Axure.",
+              "Leadership: {{anchor:q8|{{hl:risk:q8|Managed cross-functional pod with contractors and interns}}}} across roadmap scoping and hiring."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "stage": "Monetization",
+      "minutes": 5,
+      "side": "right",
+      "anchorId": "q1",
+      "anchorLabel": "$220K revenue in 7 days",
+      "levels": [
+        {
+          "level": 1,
+          "question": "How did you pace that 7-day $220K event without burning out non-payers?",
+          "info": {
+            "anchor": "Headline win: 0-to-1 leaderboard event generating $220K in 7 days.",
+            "benchmark": "Check incremental net LTV vs cannibalized future spend and free-user churn.",
+            "passCue": "Breaks down tier structure, regional behavior, and post-event retention stability.",
+            "warnCue": "Only quotes gross revenue without tracking whale concentration or week-2 drop-off."
+          }
+        },
+        {
+          "level": 2,
+          "question": "What happened to daily revenue and D7 retention the week after it ended?",
+          "info": {
+            "anchor": "Tests whether the event created durable engagement or just pulled spend forward.",
+            "benchmark": "Strong PMs monitor net lift across 14–30 days, not just the 7-day spike.",
+            "passCue": "Shares concrete cooldown numbers and how free users stayed engaged.",
+            "warnCue": "Never measured post-event cannibalization or retention decay."
+          }
+        },
+        {
+          "level": 3,
+          "question": "On a brand-new app with tiny DAU, how would you monetize without leaderboards?",
+          "info": {
+            "anchor": "Tests cold-start transferability from large social pools to lean solo experiences.",
+            "benchmark": "Early-stage apps rely on clear subscription tiers, emotional paywalls, and rewarded ads.",
+            "passCue": "Pivots smoothly to paywall framing, trial conversion, and free-tier pacing.",
+            "warnCue": "Insists on shipping global rankings or gacha pools on day one."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "stage": "Ecosystem",
+      "minutes": 5,
+      "side": "left",
+      "anchorId": "q2",
+      "anchorLabel": "$260K creator incentive engine",
+      "levels": [
+        {
+          "level": 1,
+          "question": "When payouts tie directly to revenue, how did you stop clickbait or policy abuse?",
+          "info": {
+            "anchor": "Built a revenue-linked creator payout program.",
+            "benchmark": "Open creator payouts attract low-effort clones, wash-trading, and NSFW bait.",
+            "passCue": "Explains moderation gates, retention-weighted scoring, and delayed payout checks.",
+            "warnCue": "Paid purely on raw top-ups with no quality or compliance guardrails."
+          }
+        },
+        {
+          "level": 2,
+          "question": "If v1 has zero open UGC and only studio-crafted characters, what drives retention?",
+          "info": {
+            "anchor": "Checks adaptability to lean PGC-first architectures.",
+            "benchmark": "PGC wins on character depth, memory continuity, and curated narrative arcs.",
+            "passCue": "Focuses on episodic pacing, personalized memory callbacks, and emotional hooks.",
+            "warnCue": "Believes AI character apps cannot survive without open UGC volume."
+          }
+        },
+        {
+          "level": 3,
+          "question": "Where do US and Korean users diverge most on what they happily pay for?",
+          "info": {
+            "anchor": "Leverages her trilingual East Asia + Western exposure.",
+            "benchmark": "East Asia leans into collectible bonds and art; Western users favor narrative tension and transparent subscriptions.",
+            "passCue": "Gives specific UX, copy, and pricing examples across both regions.",
+            "warnCue": "Offers generic cultural clichés without actionable product changes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "stage": "Ranking",
+      "minutes": 5,
+      "side": "right",
+      "anchorId": "q3",
+      "anchorLabel": "Shift ranking from CTR to LTV",
+      "levels": [
+        {
+          "level": 1,
+          "question": "Moving ranking off CTR to revenue and retention, which signals mattered most?",
+          "info": {
+            "anchor": "Key differentiator between feature PM and true strategy PM.",
+            "benchmark": "CTR over-indexes on provocative thumbnails; RPM and multi-turn depth protect retention.",
+            "passCue": "Clearly outlines objective weights, cold-start slots, and guardrails against rich-get-richer bias.",
+            "warnCue": "Only handed an abstract goal to ML engineers without owning experiment design."
+          }
+        },
+        {
+          "level": 2,
+          "question": "CTR surely dipped at first—how did you hold leadership steady during the test?",
+          "info": {
+            "anchor": "Probes stakeholder alignment and data storytelling under pressure.",
+            "benchmark": "Real ranking shifts require holding out 7–14 days to prove revenue and retention gains.",
+            "passCue": "Walks through holdout design, cohort pacing, and clear decision thresholds.",
+            "warnCue": "Claims every single metric magically rose on day one."
+          }
+        },
+        {
+          "level": 3,
+          "question": "With too little early traffic for ML ranking, how would you design home discovery?",
+          "info": {
+            "anchor": "Tests pragmatic startup prioritization.",
+            "benchmark": "Onboarding preference tags plus editorial slots beat premature ML infrastructure.",
+            "passCue": "Proposes lightweight onboarding triage and rule-based sorting on session depth.",
+            "warnCue": "Wants to build a heavy recommendation platform before validating core retention."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "stage": "Hybrid Loop",
+      "minutes": 5,
+      "side": "left",
+      "anchorId": "q4",
+      "anchorLabel": "Messages 2.1x, gift conv +68%",
+      "levels": [
+        {
+          "level": 1,
+          "question": "Your gifting loop doubled chat volume—what translates to 1-on-1 AI companions?",
+          "info": {
+            "anchor": "Checks whether she extracts underlying psychology vs blindly copying group mechanics.",
+            "benchmark": "1-on-1 emotional apps reward intimacy progression and personal milestones, not public spam.",
+            "passCue": "Transfers micro-transaction icebreakers and emotional feedback timing cleanly.",
+            "warnCue": "Suggests pasting group red-envelopes into private 1-on-1 chats."
+          }
+        },
+        {
+          "level": 2,
+          "question": "How would you monetize free chat users with ads without breaking immersion?",
+          "info": {
+            "anchor": "Probes hybrid IAA + IAP intuition.",
+            "benchmark": "Opt-in rewarded video for extra turns or voice notes preserves trust far better than forced interstitials.",
+            "passCue": "Places rewarded opt-ins cleanly at natural quota breaks and calculates eCPM payback.",
+            "warnCue": "Suggests intrusive mid-chat banners or dismisses ad monetization outright."
+          }
+        },
+        {
+          "level": 3,
+          "question": "How do you keep LLM token bills from wiping out gross margin on heavy free users?",
+          "info": {
+            "anchor": "Checks AI unit-economics awareness.",
+            "benchmark": "Tiered model routing: lightweight models for free/ad quotas, premium models for subscribers.",
+            "passCue": "Mentions tiered routing, context window trimming, and cost-per-DAU tracking.",
+            "warnCue": "Treats inference cost as purely an engineering detail."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "stage": "UA & ROI",
+      "minutes": 5,
+      "side": "right",
+      "anchorId": "q5",
+      "anchorLabel": "Sub-$0.35 CPI, 460% ROI",
+      "levels": [
+        {
+          "level": 1,
+          "question": "SEA CPI was under 35 cents—what breaks first when US CPI hits $3 to $4?",
+          "info": {
+            "anchor": "Verifies real Western UA economics vs low-CPI viral playbooks.",
+            "benchmark": "High-CPI markets require strong D1 conversion, high 90-day LTV, and tight creative kill rules.",
+            "passCue": "Shifts immediately to paywall timing, creative-to-onboarding match, and D7/D30 ROAS.",
+            "warnCue": "Tries to solve $4 US acquisition with coin-bonus referral gimmicks."
+          }
+        },
+        {
+          "level": 2,
+          "question": "On AppsFlyer dashboards, where do UA and product teams argue most over numbers?",
+          "info": {
+            "anchor": "Hands-on attribution sanity check.",
+            "benchmark": "Real operators know attribution windows, organic cannibalization, refund lag, and SKAN gaps.",
+            "passCue": "Recalls concrete discrepancy debugging and how she standardized definitions.",
+            "warnCue": "Recites textbook terms with no real troubleshooting story."
+          }
+        },
+        {
+          "level": 3,
+          "question": "When story-heavy UA ads pull expensive installs, what can product fix in-app?",
+          "info": {
+            "anchor": "Tests product-UA collaboration.",
+            "benchmark": "Deep-linking directly into the advertised character hook lifts D1 activation sharply.",
+            "passCue": "Proposes deep-linked onboarding, matching first-screen conflict, and early trial tests.",
+            "warnCue": "Pushes all CPI pressure back onto the marketing team."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "stage": "Organic & Story",
+      "minutes": 5,
+      "side": "left",
+      "anchorId": "q6",
+      "anchorLabel": "AI co-photo share flow",
+      "levels": [
+        {
+          "level": 1,
+          "question": "Why did Western players actually share those AI co-photos instead of ignoring them?",
+          "info": {
+            "anchor": "Highlight probe on organic growth craft.",
+            "benchmark": "Western users share artifacts that signal identity or humor, never overt watermarked ads.",
+            "passCue": "Highlights aesthetic restraint, memeable framing, and organic share triggers.",
+            "warnCue": "Relied purely on incentivized share-for-gems popups."
+          }
+        },
+        {
+          "level": 2,
+          "question": "Your master's focused on interactive narrative—how does that show up in your PM work?",
+          "info": {
+            "anchor": "Rare blend of literary narrative background and hardcore SQL rigor.",
+            "benchmark": "Tests whether she genuinely bridges story craft with product telemetry.",
+            "passCue": "Gives concrete examples turning emotional pacing into measurable retention gates.",
+            "warnCue": "Treats narrative degree as unrelated history."
+          }
+        },
+        {
+          "level": 3,
+          "question": "What triggers backlash fastest when marketing AI character apps on Western socials?",
+          "info": {
+            "anchor": "Checks brand safety and platform sensitivity.",
+            "benchmark": "Undisclosed AI personas, uncanny visuals, and misleading adult hooks draw fast backlash.",
+            "passCue": "Demonstrates clear disclosure instincts and authentic community tone.",
+            "warnCue": "Advocates aggressive spam or deceptive bait-and-switch ads."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "stage": "Data & Craft",
+      "minutes": 5,
+      "side": "right",
+      "anchorId": "q7",
+      "anchorLabel": "SQL, Python & Vibe Coding",
+      "levels": [
+        {
+          "level": 1,
+          "question": "Which SQL or Python analyses do you always run yourself instead of delegating?",
+          "info": {
+            "anchor": "Verifies true hands-on analytical independence.",
+            "benchmark": "Self-serve cohort cuts and funnel root-causing save days in small teams.",
+            "passCue": "Describes diagnosing a real retention or conversion anomaly directly in SQL/Python.",
+            "warnCue": "Only reads pre-built dashboards made by analysts."
+          }
+        },
+        {
+          "level": 2,
+          "question": "What is the most useful prototype you shipped recently using Vibe Coding?",
+          "info": {
+            "anchor": "Tests rapid validation muscle.",
+            "benchmark": "Interactive prototypes cut spec ambiguity dramatically for lean teams.",
+            "passCue": "Shares a concrete interactive flow, eval tool, or onboarding test she built.",
+            "warnCue": "Only tried hello-world demos."
+          }
+        },
+        {
+          "level": 3,
+          "question": "When hard metrics clash with a lead writer's creative instinct, how do you call it?",
+          "info": {
+            "anchor": "Evaluates collaborative chemistry with narrative planners.",
+            "benchmark": "Best product leads translate taste debates into low-cost controlled tests.",
+            "passCue": "Respects craft while designing fair, fast A/B validation.",
+            "warnCue": "Overrides writers blindly with short-term metrics or avoids making decisions."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "stage": "Scope & Fit",
+      "minutes": 5,
+      "side": "left",
+      "anchorId": "q8",
+      "anchorLabel": "Pod leadership & tenure",
+      "levels": [
+        {
+          "level": 1,
+          "question": "Your last two stops were just over a year each—what makes you stay 2+ years next?",
+          "info": {
+            "anchor": "Direct stability check on tenure pattern.",
+            "benchmark": "Distinguish intentional upward progression from restlessness.",
+            "passCue": "Clear career arc and realistic criteria for long-term ownership.",
+            "warnCue": "Vague dissatisfaction or blame across multiple prior teams."
+          }
+        },
+        {
+          "level": 2,
+          "question": "Moving from a strategy pod to owning a full 10-person roadmap, what feels hardest?",
+          "info": {
+            "anchor": "Checks readiness for end-to-end Product Lead accountability.",
+            "benchmark": "Full ownership means balancing engineering debt, compliance, UA, and P&L.",
+            "passCue": "Honest about trade-offs and shows structured sprint & P&L habits.",
+            "warnCue": "Prefers staying purely inside isolated optimization experiments."
+          }
+        },
+        {
+          "level": 3,
+          "question": "What are your location preference, notice period, and target compensation range?",
+          "info": {
+            "anchor": "Closing logistics alignment.",
+            "benchmark": "Confirm remote/city fit and budget alignment early.",
+            "passCue": "Transparent, pragmatic, and aligned with team stage.",
+            "warnCue": "Expectations far outside startup scope."
+          }
+        }
+      ]
+    }
+  ]
+}

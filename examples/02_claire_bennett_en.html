@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Claire Bennett · Senior Global Strategy PM · Ask Board</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaigbscreen.css" media="print" onload="this.media='all'" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap" media="print" onload="this.media='all'" />
+<style>
+  :root {
+    --canvas-bg: #F3F4F6;
+    --dot-color: #D2D5DC;
+    --paper-bg: #FFFFFF;
+    --paper-border: #E5E7EB;
+    --ink-primary: #1C1E21;
+    --ink-secondary: #4B5563;
+    --ink-muted: #8B929E;
+
+    --pencil-red: #D93829;
+    --pencil-blue: #2563EB;
+    --pencil-plum: #7C3AED;
+    --pencil-graphite: #64748B;
+
+    --hl-strength-bg: rgba(52, 211, 153, 0.22);
+    --hl-strength-hover: rgba(52, 211, 153, 0.36);
+    --hl-risk-line: #E05252;
+
+    --note-l1-bg: #FFFDF4;
+    --note-l1-border: #F2D6B3;
+    --note-l2-bg: #F3F8FF;
+    --note-l2-border: #BFD7FE;
+    --note-l3-bg: #FAF5FF;
+    --note-l3-border: #DDD0FE;
+
+    --hud-bg: rgba(255, 255, 255, 0.84);
+    --hud-border: rgba(15, 23, 42, 0.08);
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-hand: "LXGW WenKai Screen", "Hannotate SC", "HanziPen SC", "Kai", "Klee", "Kaiti SC", "STKaiti", cursive, serif;
+    --font-hand-latin: "Caveat", "Noteworthy", "Bradley Hand", "Chalkboard SE", cursive;
+  }
+  body.lang-latin .note-question {
+    font-family: var(--font-hand-latin);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.38;
+    letter-spacing: 0.01em;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--canvas-bg);
+    font-family: var(--font-sans);
+    color: var(--ink-primary);
+    user-select: none;
+  }
+
+  /* Infinite Viewport */
+  #viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+  }
+  #viewport.dragging {
+    cursor: grabbing;
+  }
+
+  /* World Stage */
+  #world {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+  #world.animate-cam {
+    transition: transform 0.66s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Giant Apple Freeform Dot-Grid Background living in World Coords */
+  #dot-grid {
+    position: absolute;
+    left: -4000px;
+    top: -3000px;
+    width: 9600px;
+    height: 9600px;
+    background-image: radial-gradient(circle, var(--dot-color) 1.25px, transparent 1.25px);
+    background-size: 24px 24px;
+    pointer-events: none;
+  }
+
+  /* SVG Stroke Layer over Resume + Margin */
+  #svg-layer {
+    position: absolute;
+    left: -1200px;
+    top: -600px;
+    width: 3200px;
+    height: 4600px;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  /* Collapsible Verdict Card pinned above Resume */
+  #verdict-wrap {
+    position: absolute;
+    left: 0;
+    top: -12px;
+    width: 780px;
+    transform: translateY(-100%);
+    padding-bottom: 22px;
+    z-index: 25;
+  }
+  .verdict-card {
+    background: #FFFDF7;
+    border: 1px solid #EFE4C8;
+    border-radius: 14px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 10px 26px rgba(15, 23, 42, 0.06);
+    padding: 14px 20px;
+    position: relative;
+    transition: box-shadow 0.2s ease;
+  }
+  .verdict-card::before {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    width: 68px;
+    height: 17px;
+    background: rgba(251, 211, 141, 0.45);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+  .verdict-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .verdict-badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .verdict-badge.recommend { background: #E6F7EE; color: #0F7A4A; border: 1px solid #B7E8CE; }
+  .verdict-badge.strong    { background: #E8F1FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+  .verdict-badge.caution   { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
+  .verdict-badge.pass      { background: #FEE2E2; color: #B91C1C; border: 1px solid #FECACA; }
+
+  .verdict-headline {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    flex: 1;
+    line-height: 1.45;
+  }
+  .verdict-toggle {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    background: rgba(15, 23, 42, 0.04);
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    border-radius: 8px;
+    padding: 4px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease;
+  }
+  .verdict-toggle:hover {
+    background: rgba(15, 23, 42, 0.08);
+  }
+  .verdict-body {
+    display: none;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed #E7DEC8;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+  }
+  .verdict-card.expanded .verdict-body {
+    display: block;
+  }
+  .verdict-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .verdict-col-title {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .verdict-col-title.good { color: #0F7A4A; }
+  .verdict-col-title.warn { color: #C2410C; }
+  .verdict-list {
+    list-style: none;
+  }
+  .verdict-list li {
+    position: relative;
+    padding-left: 14px;
+    margin-bottom: 4px;
+  }
+  .verdict-list li::before {
+    content: "•";
+    position: absolute;
+    left: 2px;
+    color: var(--ink-muted);
+  }
+  .verdict-comp {
+    background: rgba(15, 23, 42, 0.03);
+    border-radius: 9px;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    color: var(--ink-primary);
+  }
+  .verdict-rules {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .verdict-rule {
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-size: 12.5px;
+  }
+  .verdict-rule.pass-line { background: #ECFDF5; color: #065F46; border: 1px solid #C6F6D5; }
+  .verdict-rule.fail-line { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+
+  /* Centered Unified Resume Paper */
+  #resume-sheet {
+    position: relative;
+    width: 780px;
+    background: var(--paper-bg);
+    border: 1px solid var(--paper-border);
+    border-radius: 12px;
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.04),
+      0 14px 40px rgba(15, 23, 42, 0.07);
+    padding: 46px 52px 54px;
+    z-index: 10;
+  }
+
+  .resume-legend {
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--ink-muted);
+    user-select: none;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .legend-swatch-green {
+    width: 14px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--hl-strength-bg);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+  }
+  .legend-swatch-red {
+    width: 15px;
+    height: 6px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='5' viewBox='0 0 12 5'%3E%3Cpath d='M0 3 Q 3 0.5, 6 3 T 12 3' fill='none' stroke='%23E05252' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: bottom;
+  }
+
+  .resume-header {
+    padding-bottom: 20px;
+    border-bottom: 1.5px solid #ECEEF2;
+    margin-bottom: 22px;
+  }
+  .resume-name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .resume-name {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #111827;
+  }
+  .resume-subtitle {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #4B5563;
+  }
+  .resume-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .contact-pill {
+    font-size: 12px;
+    color: #4B5563;
+    background: #F3F4F6;
+    border: 1px solid #E5E7EB;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+  .resume-summary {
+    margin-top: 14px;
+    font-size: 13.5px;
+    line-height: 1.72;
+    color: #374151;
+    background: #FAFAFB;
+    border-left: 3px solid #D1D5DB;
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .resume-section {
+    margin-bottom: 24px;
+  }
+  .resume-section:last-child {
+    margin-bottom: 0;
+  }
+  .section-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: #1F2937;
+    padding-bottom: 7px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #ECEEF2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::before {
+    content: "";
+    width: 4px;
+    height: 13px;
+    border-radius: 2px;
+    background: #1F2937;
+  }
+
+  .entry-block {
+    margin-bottom: 18px;
+  }
+  .entry-block:last-child {
+    margin-bottom: 0;
+  }
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .entry-org {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+  }
+  .entry-period {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6B7280;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .entry-sub {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .entry-role {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #374151;
+  }
+  .entry-tag {
+    font-size: 11px;
+    color: #4B5563;
+    background: #F3F4F6;
+    padding: 1.5px 7px;
+    border-radius: 4px;
+  }
+  .entry-bullets {
+    list-style: none;
+  }
+  .entry-bullets li {
+    position: relative;
+    padding-left: 15px;
+    font-size: 13.5px;
+    line-height: 1.78;
+    color: #374151;
+    margin-bottom: 6px;
+  }
+  .entry-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 10px;
+    width: 4.5px;
+    height: 4.5px;
+    border-radius: 50%;
+    background: #9CA3AF;
+  }
+
+  /* Persistent Layer 1 Subtle Resume Highlights */
+  .hl-strength {
+    background: linear-gradient(104deg, rgba(52, 211, 153, 0.05) 0%, var(--hl-strength-bg) 4%, var(--hl-strength-bg) 96%, rgba(52, 211, 153, 0.06) 100%);
+    border-radius: 4px;
+    padding: 1px 3px;
+    margin: 0 -1px;
+    cursor: pointer;
+    transition: background 0.18s ease;
+    position: relative;
+  }
+  .hl-strength:hover {
+    background: var(--hl-strength-hover);
+  }
+
+  .hl-risk {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='5' viewBox='0 0 12 5'%3E%3Cpath d='M0 3.2 Q 3 0.6, 6 3.2 T 12 3.2' fill='none' stroke='%23E05252' stroke-width='1.55' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: left bottom;
+    padding-bottom: 3px;
+    cursor: pointer;
+    transition: background-color 0.18s ease;
+    border-radius: 3px;
+  }
+  .hl-risk:hover {
+    background-color: rgba(224, 82, 82, 0.11);
+  }
+
+  .q-anchor {
+    position: relative;
+    border-radius: 3px;
+    transition: background-color 0.25s ease;
+  }
+  .q-anchor.is-active {
+    background-color: rgba(217, 56, 41, 0.07);
+  }
+
+  /* Sticky Notes Layer (Lives outside Resume Flanks) */
+  #notes-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 40;
+    pointer-events: none;
+  }
+
+  .sticky-note {
+    position: absolute;
+    width: 298px;
+    border-radius: 13px;
+    padding: 14px 16px 13px;
+    pointer-events: auto;
+    box-shadow:
+      0 2px 5px rgba(15, 23, 42, 0.05),
+      0 12px 28px rgba(15, 23, 42, 0.09);
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+    transition: opacity 0.34s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+  }
+  .sticky-note.visible {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(var(--tilt, 0deg));
+  }
+  .sticky-note.overview-card {
+    cursor: pointer;
+  }
+  .sticky-note.overview-card:hover {
+    box-shadow:
+      0 4px 10px rgba(15, 23, 42, 0.08),
+      0 18px 36px rgba(15, 23, 42, 0.14);
+    transform: scale(1.02) translateY(-2px) rotate(0deg);
+  }
+
+  .sticky-note.level-1 {
+    background: var(--note-l1-bg);
+    border: 1.5px solid var(--note-l1-border);
+  }
+  .sticky-note.level-2 {
+    background: var(--note-l2-bg);
+    border: 1.5px solid var(--note-l2-border);
+  }
+  .sticky-note.level-3 {
+    background: var(--note-l3-bg);
+    border: 1.5px solid var(--note-l3-border);
+  }
+
+  .note-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+  .note-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .note-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2.5px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+  .level-1 .note-pill { background: #FEECEB; color: var(--pencil-red); }
+  .level-2 .note-pill { background: #DBEAFE; color: var(--pencil-blue); }
+  .level-3 .note-pill { background: #EDE9FE; color: var(--pencil-plum); }
+
+  .note-stage {
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .info-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(15, 23, 42, 0.16);
+    background: rgba(255, 255, 255, 0.9);
+    color: #374151;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.16s ease;
+  }
+  .info-btn:hover, .info-btn.active {
+    background: #1C1E21;
+    color: #FFFFFF;
+    border-color: #1C1E21;
+    transform: scale(1.08);
+  }
+
+  .note-question {
+    font-family: var(--font-hand);
+    font-size: 15.5px;
+    font-weight: 400;
+    line-height: 1.64;
+    color: #27272A;
+    letter-spacing: 0.02em;
+  }
+
+  .note-footer {
+    margin-top: 12px;
+    padding-top: 9px;
+    border-top: 1px dashed rgba(15, 23, 42, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .branch-btn {
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.16s ease;
+  }
+  .level-1 .branch-btn {
+    background: rgba(37, 99, 235, 0.1);
+    color: #1D4ED8;
+  }
+  .level-1 .branch-btn:hover { background: rgba(37, 99, 235, 0.18); }
+  .level-2 .branch-btn {
+    background: rgba(124, 58, 237, 0.1);
+    color: #6D28D9;
+  }
+  .level-2 .branch-btn:hover { background: rgba(124, 58, 237, 0.18); }
+  .branch-btn.opened {
+    background: rgba(15, 23, 42, 0.06);
+    color: #4B5563;
+  }
+
+  .note-hint {
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  /* SVG Stroke Draw-In Animation */
+  .pencil-stroke {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .draw-anim {
+    stroke-dasharray: var(--len, 800);
+    stroke-dashoffset: var(--len, 800);
+    animation: pencilDraw var(--dur, 0.44s) cubic-bezier(0.25, 0.85, 0.35, 1) var(--delay, 0s) forwards;
+  }
+  @keyframes pencilDraw {
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* Private Cheat-Sheet Popover (Viewport Clamped, Frosted Glass) */
+  #info-popover {
+    position: fixed;
+    z-index: 900;
+    width: 348px;
+    max-width: calc(100vw - 28px);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 14px;
+    box-shadow: 0 18px 46px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.06);
+    padding: 15px 17px;
+    display: none;
+  }
+  #info-popover.open {
+    display: block;
+    animation: popIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.95) translateY(4px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .pop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 9px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  }
+  .pop-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #111827;
+  }
+  .pop-close {
+    border: none;
+    background: rgba(15, 23, 42, 0.06);
+    color: #4B5563;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pop-close:hover { background: rgba(15, 23, 42, 0.12); }
+
+  .pop-item {
+    margin-bottom: 9px;
+    font-size: 12.5px;
+    line-height: 1.58;
+    color: #374151;
+  }
+  .pop-item:last-child { margin-bottom: 0; }
+  .pop-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #6B7280;
+    margin-bottom: 2px;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot.anchor { background: #64748B; }
+  .dot.bench  { background: #2563EB; }
+  .dot.pass   { background: #10B981; }
+  .dot.warn   { background: #EF4444; }
+  .pop-text {
+    color: #1F2937;
+  }
+
+  /* Minimal Floating Apple Freeform HUD Pills */
+  .hud-top {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--hud-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--hud-border);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    border-radius: 999px;
+    padding: 7px 14px 7px 18px;
+  }
+  .hud-brand {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+    white-space: nowrap;
+  }
+  .hud-divider {
+    width: 1px;
+    height: 16px;
+    background: rgba(15, 23, 42, 0.12);
+  }
+  .step-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    max-width: 52vw;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .step-dots::-webkit-scrollbar { display: none; }
+  .step-dot {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: rgba(15, 23, 42, 0.05);
+    color: #4B5563;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.16s ease;
+  }
+  .step-dot:hover { background: rgba(15, 23, 42, 0.1); }
+  .step-dot.active {
+    background: var(--pencil-red);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(217, 56, 41, 0.32);
+  }
+
+  .hud-btn {
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    background: rgba(255, 255, 255, 0.85);
+    color: #1F2937;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .hud-btn:hover { background: #FFFFFF; border-color: rgba(15, 23, 42, 0.2); }
+  .hud-btn.active-mode {
+    background: #1C1E21;
+    color: #FFFFFF;
+    border-color: #1C1E21;
+  }
+
+  .hud-bottom {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--hud-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--hud-border);
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.11);
+    border-radius: 999px;
+    padding: 7px 12px;
+  }
+  .nav-btn {
+    border: none;
+    background: rgba(15, 23, 42, 0.06);
+    color: #111827;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .nav-btn:hover:not(:disabled) { background: rgba(15, 23, 42, 0.12); }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .nav-btn.primary {
+    background: #1C1E21;
+    color: #FFFFFF;
+  }
+  .nav-btn.primary:hover:not(:disabled) { background: #31353C; }
+
+  .hud-status {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #374151;
+    padding: 0 6px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zoom-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .zoom-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(15, 23, 42, 0.06);
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .zoom-btn:hover { background: rgba(15, 23, 42, 0.13); }
+  .zoom-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #6B7280;
+    min-width: 38px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+
+  /* Subtle Highlight Hover Tooltip */
+  #hl-tooltip {
+    position: fixed;
+    z-index: 800;
+    background: rgba(24, 24, 27, 0.9);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 4px 9px;
+    border-radius: 6px;
+    pointer-events: none;
+    display: none;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+  }
+
+  /* Subtle Shortcut Hint Bottom-Right */
+  .shortcut-hint {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 400;
+    font-size: 11px;
+    color: #8B929E;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    pointer-events: none;
+  }
+  @media (max-width: 1080px) {
+    .shortcut-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="viewport">
+  <div id="world">
+    <div id="dot-grid"></div>
+    <div id="verdict-wrap"></div>
+    <article id="resume-sheet"></article>
+    <svg id="svg-layer"></svg>
+    <div id="notes-layer"></div>
+  </div>
+</div>
+
+<!-- Top Minimal HUD -->
+<header class="hud-top">
+  <div class="hud-brand" id="hud-brand"></div>
+  <div class="hud-divider"></div>
+  <nav class="step-dots" id="step-dots"></nav>
+  <div class="hud-divider"></div>
+  <button class="hud-btn" id="btn-overview" type="button">全景总览</button>
+</header>
+
+<!-- Bottom Minimal HUD -->
+<footer class="hud-bottom">
+  <button class="nav-btn" id="btn-prev" type="button">← 上一题</button>
+  <span class="hud-status" id="hud-status"></span>
+  <button class="nav-btn primary" id="btn-next" type="button">下一题 →</button>
+  <div class="hud-divider"></div>
+  <div class="zoom-group">
+    <button class="zoom-btn" id="btn-zoom-out" type="button" title="缩小">−</button>
+    <span class="zoom-label" id="zoom-label" title="点击复位">100%</span>
+    <button class="zoom-btn" id="btn-zoom-in" type="button" title="放大">+</button>
+  </div>
+</footer>
+
+<div class="shortcut-hint">快捷键：← / → 切题 · 2 / 3 展开追问 · I 小抄 · O 全景 · 拖拽平移</div>
+<div id="hl-tooltip"></div>
+
+<!-- Private Info Cheat-Sheet Popover -->
+<div id="info-popover" role="dialog" aria-modal="false">
+  <div class="pop-head">
+    <span class="pop-title" id="pop-title">面试小抄</span>
+    <button class="pop-close" id="pop-close" type="button">×</button>
+  </div>
+  <div id="pop-body"></div>
+</div>
+
+<script>
+const BOARD_DATA = {
+  "meta": {
+    "lang": "en",
+    "candidateName": "Claire Bennett",
+    "role": "Senior Global Strategy PM",
+    "interviewDuration": "40 min",
+    "date": "2026-12-16",
+    "boardTitle": "Claire Bennett · Senior Global Strategy PM · Ask Board"
+  },
+  "verdict": {
+    "badge": "Strong Invite",
+    "badgeTone": "strong",
+    "headline": "Trilingual growth and monetization strategist with $220K weekly AI event impact and deep SQL/attribution rigor.",
+    "strengths": [
+      "Owned live monetization events, creator incentives, and ranking strategy for a global AI character app ($220K in 7 days)",
+      "Hands-on with SQL, Python, A/B testing, AppsFlyer attribution, and Vibe Coding prototypes",
+      "Fluent across English, Mandarin, and Korean with proven community growth in North America and East Asia"
+    ],
+    "risks": [
+      "Recent two roles lasted ~14 months each; probe job-change rationale and long-term commitment",
+      "Strongest wins occurred on established traffic platforms; test true 0-to-1 cold-start instincts",
+      "Heavy reliance on UGC creator ecosystems and leaderboards; check transferability to lean PGC subscriptions"
+    ],
+    "comparison": "Stronger analytical depth and cross-region fluency than ops-first peers; verify full-stack team ownership.",
+    "passRule": "Advance: Clearly explains net LTV impact beyond short-term leaderboard spikes and adapts cleanly to lean 0-to-1 launch.",
+    "failRule": "Pass: Relies solely on whale-driven leaderboard bursts or requires large existing traffic to create lift."
+  },
+  "resume": {
+    "name": "Claire Bennett",
+    "subtitle": "Senior Global Product Manager · Growth & Monetization · AI & Gaming",
+    "contacts": [
+      "London / Remote",
+      "4+ yrs Global PM",
+      "EN / ZH / KO",
+      "SQL & Python",
+      "claire.demo@example.com"
+    ],
+    "summary": "4+ years leading global monetization, creator ecosystems, and recommendation strategy across North America, East Asia, and Southeast Asia. Known for shifting ranking objectives from clicks to revenue and retention while building full-funnel BI dashboards.",
+    "sections": [
+      {
+        "title": "Work Experience",
+        "entries": [
+          {
+            "org": "Aurora Mind Labs",
+            "role": "Senior Product Manager · Global Strategy (AI Character Chat)",
+            "period": "2025.04 – Present",
+            "tags": [
+              "AI Companion",
+              "US & East Asia",
+              "Monetization & Ranking"
+            ],
+            "bullets": [
+              "Live Monetization Events: Led 0-to-1 leaderboard event design and iteration, generating {{anchor:q1|{{hl:strength:q1|$220K revenue in 7 days and +280% new characters}}}}.",
+              "Creator Incentive Engine: Built a revenue-linked creator payout program delivering {{anchor:q2|{{hl:risk:q2|$260K monthly theme revenue and $65K weekly promos}}}} with custom BI attribution.",
+              "Feed Ranking Overhaul: Added revenue-per-mille and depth metrics to {{anchor:q3|{{hl:strength:q3|shift feed ranking from CTR to revenue and retention}}}}.",
+              "Lifecycle Messaging: Owned in-app inbox architecture and VIP feedback monitoring dashboards."
+            ]
+          },
+          {
+            "org": "HarborPlay Interactive",
+            "role": "Global Growth Product Manager · Social Gaming",
+            "period": "2024.02 – 2025.03",
+            "tags": [
+              "Southeast Asia",
+              "Viral Loops",
+              "AppsFlyer"
+            ],
+            "bullets": [
+              "Social Monetization Loops: Revamped interactive gifting loops, lifting {{anchor:q4|{{hl:strength:q4|channel messages 2.1x and gift conversion +68%}}}} while raising session length 52%.",
+              "Referral Acquisition: Launched squad invites and timed referral challenges achieving {{anchor:q5|{{hl:risk:q5|+32% new users at sub-$0.35 CPI and 460% ROI}}}} with D1 K-factor above 2.8.",
+              "Attribution Infrastructure: Defined warehouse event schemas and unified AppsFlyer UA-to-LTV dashboards."
+            ]
+          },
+          {
+            "org": "Northstar Games",
+            "role": "Global Community Product Manager",
+            "period": "2022.10 – 2024.01",
+            "tags": [
+              "US & Europe",
+              "Organic Community"
+            ],
+            "bullets": [
+              "Organic Share Mechanic: Launched an {{anchor:q6|{{hl:strength:q6|AI co-photo character share flow for Western players}}}} driving organic social discovery.",
+              "Community Growth: Scaled multi-channel hubs across 3 titles to 280K weekly visits and 140K+ followers."
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Education & Skills",
+        "entries": [
+          {
+            "org": "Westbridge University · M.A. Comparative Literature",
+            "role": "B.A. Korean Studies & Business · 2015.09 – 2019.06",
+            "period": "2020.03 – 2022.08",
+            "tags": [
+              "Interactive Narrative Research",
+              "GPA 3.9/4.0",
+              "Trilingual"
+            ],
+            "bullets": [
+              "Data & Prototyping: {{anchor:q7|{{hl:strength:q7|SQL, Python, full-funnel A/B testing, and Vibe Coding}}}} alongside Figma and Axure.",
+              "Leadership: {{anchor:q8|{{hl:risk:q8|Managed cross-functional pod with contractors and interns}}}} across roadmap scoping and hiring."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "stage": "Monetization",
+      "minutes": 5,
+      "side": "right",
+      "anchorId": "q1",
+      "anchorLabel": "$220K revenue in 7 days",
+      "levels": [
+        {
+          "level": 1,
+          "question": "How did you pace that 7-day $220K event without burning out non-payers?",
+          "info": {
+            "anchor": "Headline win: 0-to-1 leaderboard event generating $220K in 7 days.",
+            "benchmark": "Check incremental net LTV vs cannibalized future spend and free-user churn.",
+            "passCue": "Breaks down tier structure, regional behavior, and post-event retention stability.",
+            "warnCue": "Only quotes gross revenue without tracking whale concentration or week-2 drop-off."
+          }
+        },
+        {
+          "level": 2,
+          "question": "What happened to daily revenue and D7 retention the week after it ended?",
+          "info": {
+            "anchor": "Tests whether the event created durable engagement or just pulled spend forward.",
+            "benchmark": "Strong PMs monitor net lift across 14–30 days, not just the 7-day spike.",
+            "passCue": "Shares concrete cooldown numbers and how free users stayed engaged.",
+            "warnCue": "Never measured post-event cannibalization or retention decay."
+          }
+        },
+        {
+          "level": 3,
+          "question": "On a brand-new app with tiny DAU, how would you monetize without leaderboards?",
+          "info": {
+            "anchor": "Tests cold-start transferability from large social pools to lean solo experiences.",
+            "benchmark": "Early-stage apps rely on clear subscription tiers, emotional paywalls, and rewarded ads.",
+            "passCue": "Pivots smoothly to paywall framing, trial conversion, and free-tier pacing.",
+            "warnCue": "Insists on shipping global rankings or gacha pools on day one."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "stage": "Ecosystem",
+      "minutes": 5,
+      "side": "left",
+      "anchorId": "q2",
+      "anchorLabel": "$260K creator incentive engine",
+      "levels": [
+        {
+          "level": 1,
+          "question": "When payouts tie directly to revenue, how did you stop clickbait or policy abuse?",
+          "info": {
+            "anchor": "Built a revenue-linked creator payout program.",
+            "benchmark": "Open creator payouts attract low-effort clones, wash-trading, and NSFW bait.",
+            "passCue": "Explains moderation gates, retention-weighted scoring, and delayed payout checks.",
+            "warnCue": "Paid purely on raw top-ups with no quality or compliance guardrails."
+          }
+        },
+        {
+          "level": 2,
+          "question": "If v1 has zero open UGC and only studio-crafted characters, what drives retention?",
+          "info": {
+            "anchor": "Checks adaptability to lean PGC-first architectures.",
+            "benchmark": "PGC wins on character depth, memory continuity, and curated narrative arcs.",
+            "passCue": "Focuses on episodic pacing, personalized memory callbacks, and emotional hooks.",
+            "warnCue": "Believes AI character apps cannot survive without open UGC volume."
+          }
+        },
+        {
+          "level": 3,
+          "question": "Where do US and Korean users diverge most on what they happily pay for?",
+          "info": {
+            "anchor": "Leverages her trilingual East Asia + Western exposure.",
+            "benchmark": "East Asia leans into collectible bonds and art; Western users favor narrative tension and transparent subscriptions.",
+            "passCue": "Gives specific UX, copy, and pricing examples across both regions.",
+            "warnCue": "Offers generic cultural clichés without actionable product changes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "stage": "Ranking",
+      "minutes": 5,
+      "side": "right",
+      "anchorId": "q3",
+      "anchorLabel": "Shift ranking from CTR to LTV",
+      "levels": [
+        {
+          "level": 1,
+          "question": "Moving ranking off CTR to revenue and retention, which signals mattered most?",
+          "info": {
+            "anchor": "Key differentiator between feature PM and true strategy PM.",
+            "benchmark": "CTR over-indexes on provocative thumbnails; RPM and multi-turn depth protect retention.",
+            "passCue": "Clearly outlines objective weights, cold-start slots, and guardrails against rich-get-richer bias.",
+            "warnCue": "Only handed an abstract goal to ML engineers without owning experiment design."
+          }
+        },
+        {
+          "level": 2,
+          "question": "CTR surely dipped at first—how did you hold leadership steady during the test?",
+          "info": {
+            "anchor": "Probes stakeholder alignment and data storytelling under pressure.",
+            "benchmark": "Real ranking shifts require holding out 7–14 days to prove revenue and retention gains.",
+            "passCue": "Walks through holdout design, cohort pacing, and clear decision thresholds.",
+            "warnCue": "Claims every single metric magically rose on day one."
+          }
+        },
+        {
+          "level": 3,
+          "question": "With too little early traffic for ML ranking, how would you design home discovery?",
+          "info": {
+            "anchor": "Tests pragmatic startup prioritization.",
+            "benchmark": "Onboarding preference tags plus editorial slots beat premature ML infrastructure.",
+            "passCue": "Proposes lightweight onboarding triage and rule-based sorting on session depth.",
+            "warnCue": "Wants to build a heavy recommendation platform before validating core retention."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "stage": "Hybrid Loop",
+      "minutes": 5,
+      "side": "left",
+      "anchorId": "q4",
+      "anchorLabel": "Messages 2.1x, gift conv +68%",
+      "levels": [
+        {
+          "level": 1,
+          "question": "Your gifting loop doubled chat volume—what translates to 1-on-1 AI companions?",
+          "info": {
+            "anchor": "Checks whether she extracts underlying psychology vs blindly copying group mechanics.",
+            "benchmark": "1-on-1 emotional apps reward intimacy progression and personal milestones, not public spam.",
+            "passCue": "Transfers micro-transaction icebreakers and emotional feedback timing cleanly.",
+            "warnCue": "Suggests pasting group red-envelopes into private 1-on-1 chats."
+          }
+        },
+        {
+          "level": 2,
+          "question": "How would you monetize free chat users with ads without breaking immersion?",
+          "info": {
+            "anchor": "Probes hybrid IAA + IAP intuition.",
+            "benchmark": "Opt-in rewarded video for extra turns or voice notes preserves trust far better than forced interstitials.",
+            "passCue": "Places rewarded opt-ins cleanly at natural quota breaks and calculates eCPM payback.",
+            "warnCue": "Suggests intrusive mid-chat banners or dismisses ad monetization outright."
+          }
+        },
+        {
+          "level": 3,
+          "question": "How do you keep LLM token bills from wiping out gross margin on heavy free users?",
+          "info": {
+            "anchor": "Checks AI unit-economics awareness.",
+            "benchmark": "Tiered model routing: lightweight models for free/ad quotas, premium models for subscribers.",
+            "passCue": "Mentions tiered routing, context window trimming, and cost-per-DAU tracking.",
+            "warnCue": "Treats inference cost as purely an engineering detail."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "stage": "UA & ROI",
+      "minutes": 5,
+      "side": "right",
+      "anchorId": "q5",
+      "anchorLabel": "Sub-$0.35 CPI, 460% ROI",
+      "levels": [
+        {
+          "level": 1,
+          "question": "SEA CPI was under 35 cents—what breaks first when US CPI hits $3 to $4?",
+          "info": {
+            "anchor": "Verifies real Western UA economics vs low-CPI viral playbooks.",
+            "benchmark": "High-CPI markets require strong D1 conversion, high 90-day LTV, and tight creative kill rules.",
+            "passCue": "Shifts immediately to paywall timing, creative-to-onboarding match, and D7/D30 ROAS.",
+            "warnCue": "Tries to solve $4 US acquisition with coin-bonus referral gimmicks."
+          }
+        },
+        {
+          "level": 2,
+          "question": "On AppsFlyer dashboards, where do UA and product teams argue most over numbers?",
+          "info": {
+            "anchor": "Hands-on attribution sanity check.",
+            "benchmark": "Real operators know attribution windows, organic cannibalization, refund lag, and SKAN gaps.",
+            "passCue": "Recalls concrete discrepancy debugging and how she standardized definitions.",
+            "warnCue": "Recites textbook terms with no real troubleshooting story."
+          }
+        },
+        {
+          "level": 3,
+          "question": "When story-heavy UA ads pull expensive installs, what can product fix in-app?",
+          "info": {
+            "anchor": "Tests product-UA collaboration.",
+            "benchmark": "Deep-linking directly into the advertised character hook lifts D1 activation sharply.",
+            "passCue": "Proposes deep-linked onboarding, matching first-screen conflict, and early trial tests.",
+            "warnCue": "Pushes all CPI pressure back onto the marketing team."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "stage": "Organic & Story",
+      "minutes": 5,
+      "side": "left",
+      "anchorId": "q6",
+      "anchorLabel": "AI co-photo share flow",
+      "levels": [
+        {
+          "level": 1,
+          "question": "Why did Western players actually share those AI co-photos instead of ignoring them?",
+          "info": {
+            "anchor": "Highlight probe on organic growth craft.",
+            "benchmark": "Western users share artifacts that signal identity or humor, never overt watermarked ads.",
+            "passCue": "Highlights aesthetic restraint, memeable framing, and organic share triggers.",
+            "warnCue": "Relied purely on incentivized share-for-gems popups."
+          }
+        },
+        {
+          "level": 2,
+          "question": "Your master's focused on interactive narrative—how does that show up in your PM work?",
+          "info": {
+            "anchor": "Rare blend of literary narrative background and hardcore SQL rigor.",
+            "benchmark": "Tests whether she genuinely bridges story craft with product telemetry.",
+            "passCue": "Gives concrete examples turning emotional pacing into measurable retention gates.",
+            "warnCue": "Treats narrative degree as unrelated history."
+          }
+        },
+        {
+          "level": 3,
+          "question": "What triggers backlash fastest when marketing AI character apps on Western socials?",
+          "info": {
+            "anchor": "Checks brand safety and platform sensitivity.",
+            "benchmark": "Undisclosed AI personas, uncanny visuals, and misleading adult hooks draw fast backlash.",
+            "passCue": "Demonstrates clear disclosure instincts and authentic community tone.",
+            "warnCue": "Advocates aggressive spam or deceptive bait-and-switch ads."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "stage": "Data & Craft",
+      "minutes": 5,
+      "side": "right",
+      "anchorId": "q7",
+      "anchorLabel": "SQL, Python & Vibe Coding",
+      "levels": [
+        {
+          "level": 1,
+          "question": "Which SQL or Python analyses do you always run yourself instead of delegating?",
+          "info": {
+            "anchor": "Verifies true hands-on analytical independence.",
+            "benchmark": "Self-serve cohort cuts and funnel root-causing save days in small teams.",
+            "passCue": "Describes diagnosing a real retention or conversion anomaly directly in SQL/Python.",
+            "warnCue": "Only reads pre-built dashboards made by analysts."
+          }
+        },
+        {
+          "level": 2,
+          "question": "What is the most useful prototype you shipped recently using Vibe Coding?",
+          "info": {
+            "anchor": "Tests rapid validation muscle.",
+            "benchmark": "Interactive prototypes cut spec ambiguity dramatically for lean teams.",
+            "passCue": "Shares a concrete interactive flow, eval tool, or onboarding test she built.",
+            "warnCue": "Only tried hello-world demos."
+          }
+        },
+        {
+          "level": 3,
+          "question": "When hard metrics clash with a lead writer's creative instinct, how do you call it?",
+          "info": {
+            "anchor": "Evaluates collaborative chemistry with narrative planners.",
+            "benchmark": "Best product leads translate taste debates into low-cost controlled tests.",
+            "passCue": "Respects craft while designing fair, fast A/B validation.",
+            "warnCue": "Overrides writers blindly with short-term metrics or avoids making decisions."
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "stage": "Scope & Fit",
+      "minutes": 5,
+      "side": "left",
+      "anchorId": "q8",
+      "anchorLabel": "Pod leadership & tenure",
+      "levels": [
+        {
+          "level": 1,
+          "question": "Your last two stops were just over a year each—what makes you stay 2+ years next?",
+          "info": {
+            "anchor": "Direct stability check on tenure pattern.",
+            "benchmark": "Distinguish intentional upward progression from restlessness.",
+            "passCue": "Clear career arc and realistic criteria for long-term ownership.",
+            "warnCue": "Vague dissatisfaction or blame across multiple prior teams."
+          }
+        },
+        {
+          "level": 2,
+          "question": "Moving from a strategy pod to owning a full 10-person roadmap, what feels hardest?",
+          "info": {
+            "anchor": "Checks readiness for end-to-end Product Lead accountability.",
+            "benchmark": "Full ownership means balancing engineering debt, compliance, UA, and P&L.",
+            "passCue": "Honest about trade-offs and shows structured sprint & P&L habits.",
+            "warnCue": "Prefers staying purely inside isolated optimization experiments."
+          }
+        },
+        {
+          "level": 3,
+          "question": "What are your location preference, notice period, and target compensation range?",
+          "info": {
+            "anchor": "Closing logistics alignment.",
+            "benchmark": "Confirm remote/city fit and budget alignment early.",
+            "passCue": "Transparent, pragmatic, and aligned with team stage.",
+            "warnCue": "Expectations far outside startup scope."
+          }
+        }
+      ]
+    }
+  ]
+};
+
+(function initBoard() {
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const SVG_OFFSET_X = 1200;
+  const SVG_OFFSET_Y = 600;
+  const PAPER_W = 780;
+  const NOTE_W = 298;
+  const FLANK_GAP = 84;
+
+  const viewport = document.getElementById("viewport");
+  const world = document.getElementById("world");
+  const verdictWrap = document.getElementById("verdict-wrap");
+  const resumeSheet = document.getElementById("resume-sheet");
+  const svgLayer = document.getElementById("svg-layer");
+  const notesLayer = document.getElementById("notes-layer");
+  const hudBrand = document.getElementById("hud-brand");
+  const stepDots = document.getElementById("step-dots");
+  const hudStatus = document.getElementById("hud-status");
+  const btnPrev = document.getElementById("btn-prev");
+  const btnNext = document.getElementById("btn-next");
+  const btnOverview = document.getElementById("btn-overview");
+  const btnZoomIn = document.getElementById("btn-zoom-in");
+  const btnZoomOut = document.getElementById("btn-zoom-out");
+  const zoomLabel = document.getElementById("zoom-label");
+  const infoPopover = document.getElementById("info-popover");
+  const popTitle = document.getElementById("pop-title");
+  const popBody = document.getElementById("pop-body");
+  const popClose = document.getElementById("pop-close");
+  const hlTooltip = document.getElementById("hl-tooltip");
+
+  const I18N = {
+    zh: {
+      verdictExpand: "展开初筛速判 ▾",
+      verdictCollapse: "收起速判 ▴",
+      verdictStrengths: "● 核心亮点",
+      verdictRisks: "● 重点核实",
+      verdictComp: "横向对比：",
+      legendStrength: "亮点标记",
+      legendRisk: "核实疑点 · 点字跳题",
+      tipStrength: "简历亮点",
+      tipRisk: "重点核实",
+      tipJump: idx => ` · 点击直达 Q${idx + 1}`,
+      overviewBtn: "全景总览",
+      focusBtn: "返回聚焦",
+      prevBtn: "← 上一题",
+      nextBtn: "下一题 →",
+      startBtn: "开始 Q1 →",
+      endBtn: "已到末题",
+      overviewStatus: total => `全景总览 · 共 ${total} 题`,
+      focusStatus: (i, total, stage, d, max) => `Q${i + 1} / ${total} · ${stage} · 第 ${d}/${max} 层`,
+      l1Badge: i => `Q${i + 1} · 第 1 层主问`,
+      l2Badge: "第 2 层 · 深挖追问",
+      l3Badge: "第 3 层 · 底线/延伸",
+      overviewBadge: (i, stage) => `Q${i + 1} · ${stage || "主问"}`,
+      overviewHint: n => `共 ${n} 层追问 · 点击聚焦`,
+      expandBtn: n => `+ 展开第 ${n} 层追问`,
+      collapseBtn: n => `− 收起第 ${n} 层`,
+      keyHint: n => `快捷键 ${n}`,
+      deepestHint: "已展开至最深追问",
+      infoHint: "点 i 看小抄",
+      minutes: m => `约 ${m} 分钟`,
+      popTitle: (i, lvl) => `Q${i + 1} 第 ${lvl} 层 · 面试小抄`,
+      popAnchor: "简历锚点",
+      popBench: "参考标尺与数据",
+      popPass: "过关听感",
+      popWarn: "警报信号",
+      popEmpty: "暂无额外小抄",
+      shortcuts: "快捷键：← / → 切题 · 2 / 3 展开追问 · I 小抄 · O 全景 · 拖拽平移"
+    },
+    en: {
+      verdictExpand: "Expand Verdict ▾",
+      verdictCollapse: "Collapse ▴",
+      verdictStrengths: "● Strengths",
+      verdictRisks: "● Key Probes",
+      verdictComp: "Comparison: ",
+      legendStrength: "Strength",
+      legendRisk: "Probe · Click to jump",
+      tipStrength: "Strength",
+      tipRisk: "Probe",
+      tipJump: idx => ` · Jump to Q${idx + 1}`,
+      overviewBtn: "Overview",
+      focusBtn: "Back to Focus",
+      prevBtn: "← Prev",
+      nextBtn: "Next →",
+      startBtn: "Start Q1 →",
+      endBtn: "Last Q",
+      overviewStatus: total => `Overview · ${total} Questions`,
+      focusStatus: (i, total, stage, d, max) => `Q${i + 1} / ${total} · ${stage} · L${d}/${max}`,
+      l1Badge: i => `Q${i + 1} · L1 Primary`,
+      l2Badge: "L2 · Deep Dive",
+      l3Badge: "L3 · Stress Test",
+      overviewBadge: (i, stage) => `Q${i + 1} · ${stage || "Topic"}`,
+      overviewHint: n => `${n} levels · Click to focus`,
+      expandBtn: n => `+ Expand L${n} Follow-up`,
+      collapseBtn: n => `− Hide L${n}`,
+      keyHint: n => `Key ${n}`,
+      deepestHint: "Deepest level open",
+      infoHint: "Click i for cue",
+      minutes: m => `~${m} min`,
+      popTitle: (i, lvl) => `Q${i + 1} L${lvl} · Private Cue`,
+      popAnchor: "Resume Anchor",
+      popBench: "Benchmark & Context",
+      popPass: "Strong Signal",
+      popWarn: "Red Flag",
+      popEmpty: "No notes",
+      shortcuts: "Keys: ← / → Step · 2 / 3 Follow-ups · I Cue · O Overview · Drag to pan"
+    },
+    es: {
+      verdictExpand: "Ver evaluación ▾",
+      verdictCollapse: "Ocultar ▴",
+      verdictStrengths: "● Fortalezas",
+      verdictRisks: "● Puntos a validar",
+      verdictComp: "Comparativa: ",
+      legendStrength: "Fortaleza",
+      legendRisk: "Validar · Clic para ir",
+      tipStrength: "Fortaleza",
+      tipRisk: "Validar",
+      tipJump: idx => ` · Ir a P${idx + 1}`,
+      overviewBtn: "Vista general",
+      focusBtn: "Volver al foco",
+      prevBtn: "← Anterior",
+      nextBtn: "Siguiente →",
+      startBtn: "Iniciar P1 →",
+      endBtn: "Última",
+      overviewStatus: total => `Vista general · ${total} temas`,
+      focusStatus: (i, total, stage, d, max) => `P${i + 1} / ${total} · ${stage} · N${d}/${max}`,
+      l1Badge: i => `P${i + 1} · N1 Clave`,
+      l2Badge: "N2 · Profundizar",
+      l3Badge: "N3 · Prueba límite",
+      overviewBadge: (i, stage) => `P${i + 1} · ${stage || "Tema"}`,
+      overviewHint: n => `${n} niveles · Clic para enfocar`,
+      expandBtn: n => `+ Abrir N${n} repregunta`,
+      collapseBtn: n => `− Ocultar N${n}`,
+      keyHint: n => `Tecla ${n}`,
+      deepestHint: "Nivel máximo abierto",
+      infoHint: "Pulsa i para guía",
+      minutes: m => `~${m} min`,
+      popTitle: (i, lvl) => `P${i + 1} N${lvl} · Guía privada`,
+      popAnchor: "Ancla en el CV",
+      popBench: "Referencia y contexto",
+      popPass: "Señal positiva",
+      popWarn: "Señal de alerta",
+      popEmpty: "Sin notas",
+      shortcuts: "Teclas: ← / → Cambiar · 2 / 3 Repreguntas · I Guía · O Vista general · Arrastrar"
+    }
+  };
+  const LANG = I18N[BOARD_DATA.meta && BOARD_DATA.meta.lang] ? BOARD_DATA.meta.lang : "zh";
+  const T = I18N[LANG];
+  if (LANG !== "zh") {
+    document.body.classList.add("lang-latin");
+    document.documentElement.lang = LANG;
+  }
+  const shortcutHintEl = document.querySelector(".shortcut-hint");
+  if (shortcutHintEl) shortcutHintEl.textContent = T.shortcuts;
+  btnPrev.textContent = T.prevBtn;
+
+  const state = {
+    mode: "focus",          // "focus" | "overview"
+    qIndex: 0,
+    openDepth: 1,           // 1 | 2 | 3
+    tx: 0,
+    ty: 0,
+    scale: 1,
+    activePopKey: null
+  };
+
+  /* ---------- Utilities ---------- */
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* Parse nested {{anchor:id|...}} and {{hl:strength|risk:qid|...}} safely */
+  function parseInlineMarkup(raw) {
+    let text = escapeHtml(raw);
+    const tokenRe = /\{\{(anchor|hl):([a-zA-Z0-9_:-]+)\|([^{}]*)\}\}/g;
+    let prev;
+    let guard = 0;
+    do {
+      prev = text;
+      text = text.replace(tokenRe, (_, kind, meta, inner) => {
+        if (kind === "anchor") {
+          return `<span class="q-anchor" data-anchor="${meta}">${inner}</span>`;
+        }
+        const parts = meta.split(":");
+        const tone = parts[0] === "risk" ? "risk" : "strength";
+        const qid = parts[1] || "";
+        return `<span class="hl-${tone}" data-hl="${tone}" data-qid="${qid}">${inner}</span>`;
+      });
+      guard++;
+    } while (text !== prev && guard < 6);
+    return text;
+  }
+
+  function svgEl(tag, attrs = {}) {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      el.setAttribute(k, v);
+    }
+    return el;
+  }
+
+  /* Convert element DOM rect into World coordinates (independent of current zoom/pan) */
+  function getWorldRect(el) {
+    const r = el.getBoundingClientRect();
+    const w = world.getBoundingClientRect();
+    return {
+      left: (r.left - w.left) / state.scale,
+      top: (r.top - w.top) / state.scale,
+      right: (r.right - w.left) / state.scale,
+      bottom: (r.bottom - w.top) / state.scale,
+      width: r.width / state.scale,
+      height: r.height / state.scale,
+      cx: (r.left - w.left + r.width / 2) / state.scale,
+      cy: (r.top - w.top + r.height / 2) / state.scale
+    };
+  }
+
+  /* ---------- Render Static Resume & Verdict ---------- */
+  function renderVerdict() {
+    const v = BOARD_DATA.verdict;
+    if (!v) return;
+    const tone = v.badgeTone || "recommend";
+    verdictWrap.innerHTML = `
+      <div class="verdict-card" id="verdict-card">
+        <div class="verdict-header" id="verdict-header">
+          <span class="verdict-badge ${escapeHtml(tone)}">${escapeHtml(v.badge || "Verdict")}</span>
+          <div class="verdict-headline">${escapeHtml(v.headline || "")}</div>
+          <button class="verdict-toggle" id="verdict-toggle" type="button">${T.verdictExpand}</button>
+        </div>
+        <div class="verdict-body">
+          <div class="verdict-grid">
+            <div>
+              <div class="verdict-col-title good">${T.verdictStrengths}</div>
+              <ul class="verdict-list">
+                ${(v.strengths || []).map(s => `<li>${escapeHtml(s)}</li>`).join("")}
+              </ul>
+            </div>
+            <div>
+              <div class="verdict-col-title warn">${T.verdictRisks}</div>
+              <ul class="verdict-list">
+                ${(v.risks || []).map(r => `<li>${escapeHtml(r)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+          ${v.comparison ? `<div class="verdict-comp"><strong>${T.verdictComp}</strong>${escapeHtml(v.comparison)}</div>` : ""}
+          <div class="verdict-rules">
+            <div class="verdict-rule pass-line">${escapeHtml(v.passRule || "")}</div>
+            <div class="verdict-rule fail-line">${escapeHtml(v.failRule || "")}</div>
+          </div>
+        </div>
+      </div>
+    `;
+    const card = document.getElementById("verdict-card");
+    const header = document.getElementById("verdict-header");
+    const toggle = document.getElementById("verdict-toggle");
+    header.addEventListener("click", () => {
+      const expanded = card.classList.toggle("expanded");
+      toggle.textContent = expanded ? T.verdictCollapse : T.verdictExpand;
+      if (state.mode === "overview") {
+        setTimeout(() => glideToOverview(true), 50);
+      }
+    });
+  }
+
+  function renderResume() {
+    const r = BOARD_DATA.resume;
+    const contactsHtml = (r.contacts || []).map(c => `<span class="contact-pill">${escapeHtml(c)}</span>`).join("");
+    const sectionsHtml = (r.sections || []).map(sec => {
+      const entriesHtml = (sec.entries || []).map(en => {
+        const tagsHtml = (en.tags || []).map(t => `<span class="entry-tag">${escapeHtml(t)}</span>`).join("");
+        const bulletsHtml = (en.bullets || []).map(b => `<li>${parseInlineMarkup(b)}</li>`).join("");
+        return `
+          <div class="entry-block">
+            <div class="entry-head">
+              <div class="entry-org">${parseInlineMarkup(en.org || "")}</div>
+              <div class="entry-period">${escapeHtml(en.period || "")}</div>
+            </div>
+            ${(en.role || tagsHtml) ? `
+              <div class="entry-sub">
+                ${en.role ? `<span class="entry-role">${parseInlineMarkup(en.role)}</span>` : ""}
+                ${tagsHtml}
+              </div>` : ""}
+            ${bulletsHtml ? `<ul class="entry-bullets">${bulletsHtml}</ul>` : ""}
+          </div>
+        `;
+      }).join("");
+      return `
+        <section class="resume-section">
+          <h2 class="section-title">${escapeHtml(sec.title)}</h2>
+          ${entriesHtml}
+        </section>
+      `;
+    }).join("");
+
+    resumeSheet.innerHTML = `
+      <div class="resume-legend">
+        <span class="legend-item"><span class="legend-swatch-green"></span>${T.legendStrength}</span>
+        <span class="legend-item"><span class="legend-swatch-red"></span>${T.legendRisk}</span>
+      </div>
+      <div class="resume-header">
+        <div class="resume-name-row">
+          <h1 class="resume-name">${escapeHtml(r.name || "")}</h1>
+          <span class="resume-subtitle">${escapeHtml(r.subtitle || "")}</span>
+        </div>
+        ${contactsHtml ? `<div class="resume-contacts">${contactsHtml}</div>` : ""}
+        ${r.summary ? `<div class="resume-summary">${parseInlineMarkup(r.summary)}</div>` : ""}
+      </div>
+      ${sectionsHtml}
+    `;
+
+    /* Bind click & hover tooltip on persistent highlights */
+    resumeSheet.querySelectorAll("[data-hl]").forEach(el => {
+      const tone = el.getAttribute("data-hl");
+      const qid = el.getAttribute("data-qid");
+      const qIdx = BOARD_DATA.questions.findIndex(q => q.id === qid);
+      const tipBase = tone === "risk" ? T.tipRisk : T.tipStrength;
+      const tipText = qIdx >= 0 ? (tipBase + T.tipJump(qIdx)) : tipBase;
+
+      el.addEventListener("mouseenter", (e) => {
+        hlTooltip.textContent = tipText;
+        hlTooltip.style.display = "block";
+        positionTooltip(e);
+      });
+      el.addEventListener("mousemove", positionTooltip);
+      el.addEventListener("mouseleave", () => {
+        hlTooltip.style.display = "none";
+      });
+      el.addEventListener("click", (e) => {
+        if (qIdx >= 0) {
+          e.stopPropagation();
+          hlTooltip.style.display = "none";
+          goToQuestion(qIdx, true);
+        }
+      });
+    });
+  }
+
+  function positionTooltip(e) {
+    hlTooltip.style.left = Math.min(e.clientX + 12, window.innerWidth - 180) + "px";
+    hlTooltip.style.top = Math.max(e.clientY - 32, 10) + "px";
+  }
+
+  function renderHud() {
+    const m = BOARD_DATA.meta || {};
+    const dur = m.interviewDuration ? ` · ${m.interviewDuration}` : "";
+    hudBrand.textContent = `${m.candidateName || "候选人"} · ${m.role || "面试画布"}${dur}`;
+    const qPrefix = LANG === "es" ? "P" : "Q";
+    stepDots.innerHTML = BOARD_DATA.questions.map((q, idx) =>
+      `<button class="step-dot" data-idx="${idx}" type="button" title="${escapeHtml(q.stage || "")}">${qPrefix}${idx + 1}</button>`
+    ).join("");
+    stepDots.querySelectorAll(".step-dot").forEach(btn => {
+      btn.addEventListener("click", () => goToQuestion(Number(btn.dataset.idx), true));
+    });
+  }
+
+  function updateHudState() {
+    const total = BOARD_DATA.questions.length;
+    const q = BOARD_DATA.questions[state.qIndex];
+    const maxL = q ? q.levels.length : 1;
+
+    stepDots.querySelectorAll(".step-dot").forEach((btn, i) => {
+      btn.classList.toggle("active", state.mode === "focus" && i === state.qIndex);
+    });
+    btnOverview.classList.toggle("active-mode", state.mode === "overview");
+    btnOverview.textContent = state.mode === "overview" ? T.focusBtn : T.overviewBtn;
+
+    if (state.mode === "overview") {
+      hudStatus.textContent = T.overviewStatus(total);
+      btnPrev.disabled = true;
+      btnNext.disabled = false;
+      btnNext.textContent = T.startBtn;
+    } else {
+      hudStatus.textContent = T.focusStatus(state.qIndex, total, q.stage || "", state.openDepth, maxL);
+      btnPrev.disabled = state.qIndex === 0;
+      btnNext.disabled = state.qIndex >= total - 1;
+      btnNext.textContent = state.qIndex >= total - 1 ? T.endBtn : T.nextBtn;
+    }
+    zoomLabel.textContent = Math.round(state.scale * 100) + "%";
+  }
+
+  /* ---------- Finite Generous World Bounds & Zero-Jitter Clamp ---------- */
+  function getWorldBounds() {
+    const paperH = Math.max(800, resumeSheet.offsetHeight || 1200);
+    const verdictH = verdictWrap.offsetHeight || 90;
+    const flankSpan = FLANK_GAP + NOTE_W + 72;
+    const padX = 460;
+    const padTop = 340;
+    const padBottom = 420;
+    return {
+      minX: -(flankSpan + padX),
+      maxX: PAPER_W + flankSpan + padX,
+      minY: -(verdictH + padTop),
+      maxY: paperH + padBottom
+    };
+  }
+
+  function clampCamera() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const b = getWorldBounds();
+    const minTxEdge = vw - b.maxX * state.scale;
+    const maxTxEdge = -b.minX * state.scale;
+    const txLow = Math.min(minTxEdge, maxTxEdge);
+    const txHigh = Math.max(minTxEdge, maxTxEdge);
+
+    const minTyEdge = vh - b.maxY * state.scale;
+    const maxTyEdge = -b.minY * state.scale;
+    const tyLow = Math.min(minTyEdge, maxTyEdge);
+    const tyHigh = Math.max(minTyEdge, maxTyEdge);
+
+    const clampedX = Math.max(txLow, Math.min(txHigh, state.tx));
+    const clampedY = Math.max(tyLow, Math.min(tyHigh, state.ty));
+    const hitX = clampedX !== state.tx;
+    const hitY = clampedY !== state.ty;
+    state.tx = clampedX;
+    state.ty = clampedY;
+    return { hitX, hitY };
+  }
+
+  /* ---------- Camera Transform ---------- */
+  function applyCamera(animate) {
+    clampCamera();
+    world.classList.toggle("animate-cam", !!animate);
+    world.style.transform = `translate3d(${state.tx}px, ${state.ty}px, 0) scale(${state.scale})`;
+    zoomLabel.textContent = Math.round(state.scale * 100) + "%";
+  }
+
+  function fitBox(box, minScale, maxScale, animate = true) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const padX = 76;
+    const padTop = 86;
+    const padBottom = 92;
+    const availW = Math.max(320, vw - padX * 2);
+    const availH = Math.max(260, vh - padTop - padBottom);
+    const bw = Math.max(120, box.right - box.left);
+    const bh = Math.max(120, box.bottom - box.top);
+
+    let s = Math.min(availW / bw, availH / bh);
+    s = Math.max(minScale, Math.min(maxScale, s));
+    const cx = (box.left + box.right) / 2;
+    const cy = (box.top + box.bottom) / 2;
+    state.scale = s;
+    state.tx = vw / 2 - cx * s;
+    state.ty = padTop + availH / 2 - cy * s;
+    applyCamera(animate);
+  }
+
+  /* ---------- Organic Apple Pencil SVG Drawing Helpers ---------- */
+  function clearActiveStrokes() {
+    svgLayer.innerHTML = "";
+    notesLayer.innerHTML = "";
+    resumeSheet.querySelectorAll(".q-anchor.is-active").forEach(el => el.classList.remove("is-active"));
+  }
+
+  function getWorldClientRects(el) {
+    const w = world.getBoundingClientRect();
+    const raw = Array.from(el.getClientRects()).filter(r => r.width > 4 && r.height > 4);
+    const list = raw.length ? raw : [el.getBoundingClientRect()];
+    return list.map(r => ({
+      left: (r.left - w.left) / state.scale,
+      top: (r.top - w.top) / state.scale,
+      right: (r.right - w.left) / state.scale,
+      bottom: (r.bottom - w.top) / state.scale,
+      width: r.width / state.scale,
+      height: r.height / state.scale,
+      cx: (r.left - w.left + r.width / 2) / state.scale,
+      cy: (r.top - w.top + r.height / 2) / state.scale
+    }));
+  }
+
+  function drawPencilCircle(anchorEl, color = "#D93829", animate = true) {
+    const boxes = getWorldClientRects(anchorEl);
+    if (boxes.length === 1) {
+      const rect = boxes[0];
+      const padX = 11;
+      const padY = 7;
+      const cx = rect.cx + SVG_OFFSET_X;
+      const cy = rect.cy + SVG_OFFSET_Y;
+      const rx = Math.max(24, rect.width / 2 + padX);
+      const ry = Math.max(14, rect.height / 2 + padY);
+
+      /* Hand-drawn double-pass organic ellipse loop with slight Apple Pencil overshoot */
+      const d1 = [
+        `M ${cx - rx * 0.92} ${cy - ry * 0.36}`,
+        `C ${cx - rx * 0.85} ${cy - ry * 1.18}, ${cx + rx * 0.88} ${cy - ry * 1.14}, ${cx + rx * 1.03} ${cy - ry * 0.08}`,
+        `C ${cx + rx * 1.08} ${cy + ry * 0.95}, ${cx - rx * 0.65} ${cy + ry * 1.15}, ${cx - rx * 1.02} ${cy + ry * 0.14}`,
+        `C ${cx - rx * 1.06} ${cy - ry * 0.56}, ${cx - rx * 0.45} ${cy - ry * 0.96}, ${cx + rx * 0.18} ${cy - ry * 0.94}`
+      ].join(" ");
+
+      const path = svgEl("path", {
+        d: d1,
+        stroke: color,
+        "stroke-width": "2.6",
+        "stroke-opacity": "0.88",
+        class: animate ? "pencil-stroke draw-anim" : "pencil-stroke"
+      });
+      svgLayer.appendChild(path);
+      if (animate) {
+        const len = Math.ceil(path.getTotalLength() + 12);
+        path.style.setProperty("--len", len);
+        path.style.setProperty("--dur", "0.48s");
+        path.style.setProperty("--delay", "0.08s");
+      }
+      return rect;
+    }
+
+    /* Multi-line wrapped phrase: tight hand-drawn Apple Pencil double underline per line fragment */
+    boxes.forEach((b, idx) => {
+      const x1 = b.left - 4 + SVG_OFFSET_X;
+      const x2 = b.right + 4 + SVG_OFFSET_X;
+      const y = b.bottom + 2 + SVG_OFFSET_Y;
+      const midX = (x1 + x2) / 2;
+      const d = `M ${x1} ${y + 1} Q ${midX} ${y - 2.2}, ${x2} ${y + 0.5} M ${x1 + 3} ${y + 4.2} Q ${midX} ${y + 1.8}, ${x2 - 2} ${y + 3.6}`;
+      const path = svgEl("path", {
+        d,
+        stroke: color,
+        "stroke-width": "2.4",
+        "stroke-opacity": "0.86",
+        class: animate ? "pencil-stroke draw-anim" : "pencil-stroke"
+      });
+      svgLayer.appendChild(path);
+      if (animate) {
+        const len = Math.ceil(path.getTotalLength() + 10);
+        path.style.setProperty("--len", len);
+        path.style.setProperty("--dur", "0.34s");
+        path.style.setProperty("--delay", (0.06 + idx * 0.12) + "s");
+      }
+    });
+    return boxes[0];
+  }
+
+  function drawPencilCurve(x1, y1, x2, y2, color, dashed = false, animate = true, delay = 0.22) {
+    const sx = x1 + SVG_OFFSET_X;
+    const sy = y1 + SVG_OFFSET_Y;
+    const ex = x2 + SVG_OFFSET_X;
+    const ey = y2 + SVG_OFFSET_Y;
+    const dx = ex - sx;
+    const dy = ey - sy;
+    const arcLift = Math.min(48, Math.max(18, Math.abs(dx) * 0.16));
+    const c1x = sx + dx * 0.38;
+    const c1y = sy - arcLift * 0.55 + dy * 0.18;
+    const c2x = sx + dx * 0.72;
+    const c2y = ey - arcLift * 0.35;
+
+    const d = `M ${sx} ${sy} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${ex} ${ey}`;
+    const path = svgEl("path", {
+      d,
+      stroke: color,
+      "stroke-width": dashed ? "1.7" : "2.2",
+      "stroke-opacity": dashed ? "0.48" : "0.85",
+      "stroke-dasharray": dashed ? "6 6" : "none",
+      class: animate && !dashed ? "pencil-stroke draw-anim" : "pencil-stroke"
+    });
+    svgLayer.appendChild(path);
+
+    if (animate && !dashed) {
+      const len = Math.ceil(path.getTotalLength() + 8);
+      path.style.setProperty("--len", len);
+      path.style.setProperty("--dur", "0.36s");
+      path.style.setProperty("--delay", delay + "s");
+    }
+
+    /* Hand-drawn open V arrowhead */
+    if (!dashed) {
+      const angle = Math.atan2(ey - c2y, ex - c2x);
+      const headLen = 10;
+      const a1x = ex - headLen * Math.cos(angle - 0.5);
+      const a1y = ey - headLen * Math.sin(angle - 0.5);
+      const a2x = ex - headLen * Math.cos(angle + 0.5);
+      const a2y = ey - headLen * Math.sin(angle + 0.5);
+      const head = svgEl("path", {
+        d: `M ${a1x} ${a1y} L ${ex} ${ey} L ${a2x} ${a2y}`,
+        stroke: color,
+        "stroke-width": "2.2",
+        "stroke-opacity": "0.88",
+        class: animate ? "pencil-stroke draw-anim" : "pencil-stroke"
+      });
+      svgLayer.appendChild(head);
+      if (animate) {
+        const hlen = Math.ceil(head.getTotalLength() + 4);
+        head.style.setProperty("--len", hlen);
+        head.style.setProperty("--dur", "0.16s");
+        head.style.setProperty("--delay", (delay + 0.30) + "s");
+      }
+    }
+  }
+
+  /* ---------- Sticky Note Builder ---------- */
+  function createStickyNoteEl(q, qIdx, lvlObj, opts = {}) {
+    const level = lvlObj.level;
+    const isOverview = !!opts.overview;
+    const totalLevels = q.levels.length;
+    const hasNextLevel = !isOverview && level < totalLevels;
+    const nextIsOpen = state.openDepth > level;
+
+    const note = document.createElement("div");
+    note.className = `sticky-note level-${level}${isOverview ? " overview-card" : ""}`;
+    const tilt = isOverview ? (q.side === "left" ? "-0.5deg" : "0.5deg")
+      : (level === 1 ? (q.side === "left" ? "-0.6deg" : "0.6deg") : (level === 2 ? "0.4deg" : "-0.4deg"));
+    note.style.setProperty("--tilt", tilt);
+
+    const badgeLabel = isOverview
+      ? T.overviewBadge(qIdx, q.stage)
+      : (level === 1 ? T.l1Badge(qIdx) : (level === 2 ? T.l2Badge : T.l3Badge));
+
+    let footerHtml = "";
+    if (isOverview) {
+      footerHtml = `
+        <div class="note-footer">
+          <span class="note-hint">${T.overviewHint(totalLevels)}</span>
+          <span class="note-hint">→</span>
+        </div>
+      `;
+    } else if (hasNextLevel) {
+      const nextNum = level + 1;
+      footerHtml = `
+        <div class="note-footer">
+          <button class="branch-btn ${nextIsOpen ? "opened" : ""}" data-branch-target="${nextNum}" type="button">
+            ${nextIsOpen ? T.collapseBtn(nextNum) : T.expandBtn(nextNum)}
+          </button>
+          <span class="note-hint">${T.keyHint(nextNum)}</span>
+        </div>
+      `;
+    } else {
+      footerHtml = `
+        <div class="note-footer">
+          <span class="note-hint">${T.deepestHint}</span>
+          <span class="note-hint">${T.infoHint}</span>
+        </div>
+      `;
+    }
+
+    const stageText = [q.stage, q.minutes ? T.minutes(q.minutes) : ""].filter(Boolean).join(" · ");
+    note.innerHTML = `
+      <div class="note-top">
+        <div class="note-badges">
+          <span class="note-pill">${escapeHtml(badgeLabel)}</span>
+          ${!isOverview && level === 1 && stageText ? `<span class="note-stage">${escapeHtml(stageText)}</span>` : ""}
+        </div>
+        <button class="info-btn" type="button" title="Info">i</button>
+      </div>
+      <div class="note-question">${escapeHtml(lvlObj.question)}</div>
+      ${footerHtml}
+    `;
+
+    const infoBtn = note.querySelector(".info-btn");
+    infoBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleInfoPopover(infoBtn, T.popTitle(qIdx, level), lvlObj.info, `${q.id}-L${level}`);
+    });
+
+    if (isOverview) {
+      note.addEventListener("click", (e) => {
+        e.stopPropagation();
+        goToQuestion(qIdx, true);
+      });
+    } else {
+      const branchBtn = note.querySelector(".branch-btn");
+      if (branchBtn) {
+        branchBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const target = Number(branchBtn.dataset.branchTarget);
+          setOpenDepth(state.openDepth >= target ? target - 1 : target);
+        });
+      }
+    }
+
+    return note;
+  }
+
+  /* ---------- Private Info Popover ---------- */
+  function closePopover() {
+    infoPopover.classList.remove("open");
+    state.activePopKey = null;
+    document.querySelectorAll(".info-btn.active").forEach(b => b.classList.remove("active"));
+  }
+
+  function toggleInfoPopover(anchorBtn, title, info, key) {
+    if (state.activePopKey === key && infoPopover.classList.contains("open")) {
+      closePopover();
+      return;
+    }
+    closePopover();
+    state.activePopKey = key;
+    anchorBtn.classList.add("active");
+    popTitle.textContent = title;
+
+    const rows = [];
+    if (info && info.anchor) {
+      rows.push(`<div class="pop-item"><div class="pop-label"><span class="dot anchor"></span>${T.popAnchor}</div><div class="pop-text">${escapeHtml(info.anchor)}</div></div>`);
+    }
+    if (info && info.benchmark) {
+      rows.push(`<div class="pop-item"><div class="pop-label"><span class="dot bench"></span>${T.popBench}</div><div class="pop-text">${escapeHtml(info.benchmark)}</div></div>`);
+    }
+    if (info && info.passCue) {
+      rows.push(`<div class="pop-item"><div class="pop-label"><span class="dot pass"></span>${T.popPass}</div><div class="pop-text">${escapeHtml(info.passCue)}</div></div>`);
+    }
+    if (info && info.warnCue) {
+      rows.push(`<div class="pop-item"><div class="pop-label"><span class="dot warn"></span>${T.popWarn}</div><div class="pop-text">${escapeHtml(info.warnCue)}</div></div>`);
+    }
+    popBody.innerHTML = rows.join("") || `<div class="pop-item">${T.popEmpty}</div>`;
+
+    infoPopover.classList.add("open");
+    const br = anchorBtn.getBoundingClientRect();
+    const noteEl = anchorBtn.closest(".sticky-note");
+    const nr = noteEl ? noteEl.getBoundingClientRect() : br;
+    const pr = infoPopover.getBoundingClientRect();
+    const margin = 14;
+    let left;
+    if (nr.right + 14 + pr.width <= window.innerWidth - margin) {
+      left = nr.right + 14;
+    } else if (nr.left - 14 - pr.width >= margin) {
+      left = nr.left - 14 - pr.width;
+    } else {
+      left = Math.max(margin, Math.min(br.right + 12, window.innerWidth - pr.width - margin));
+    }
+    let top = nr.top;
+    if (top + pr.height > window.innerHeight - margin) {
+      top = window.innerHeight - pr.height - margin;
+    }
+    top = Math.max(margin + 56, top);
+    infoPopover.style.left = left + "px";
+    infoPopover.style.top = top + "px";
+  }
+
+  /* ---------- Focus Mode Rendering ---------- */
+  function renderFocusQuestion(animate = true, animateCamera = true) {
+    closePopover();
+    clearActiveStrokes();
+
+    const q = BOARD_DATA.questions[state.qIndex];
+    if (!q) return;
+
+    const anchorEl = resumeSheet.querySelector(`[data-anchor="${q.anchorId}"]`) || resumeSheet;
+    if (anchorEl !== resumeSheet) {
+      anchorEl.classList.add("is-active");
+    }
+    const aRect = getWorldRect(anchorEl);
+    const side = q.side === "left" ? "left" : "right";
+    const isLeft = side === "left";
+
+    /* 1. Draw Apple Pencil crimson stroke around exact resume phrase */
+    let leadRect = aRect;
+    if (anchorEl !== resumeSheet) {
+      leadRect = drawPencilCircle(anchorEl, "#D93829", animate) || aRect;
+    }
+
+    /* 2. Place L1 (and open L2, L3) sticky notes outside resume flank */
+    const baseNoteX = isLeft ? -(FLANK_GAP + NOTE_W) : (PAPER_W + FLANK_GAP);
+    const notesMeta = [];
+    let prevBottom = 0;
+
+    for (let depth = 1; depth <= Math.min(state.openDepth, q.levels.length); depth++) {
+      const lvlObj = q.levels[depth - 1];
+      const noteEl = createStickyNoteEl(q, state.qIndex, lvlObj, { overview: false });
+      const offsetX = depth === 1 ? 0 : (isLeft ? -(depth - 1) * 14 : (depth - 1) * 14);
+      const nx = baseNoteX + offsetX;
+      noteEl.style.left = nx + "px";
+      noteEl.style.top = "0px";
+      notesLayer.appendChild(noteEl);
+
+      const nh = noteEl.offsetHeight;
+      let ny;
+      if (depth === 1) {
+        ny = Math.max(16, aRect.cy - nh * 0.45);
+      } else {
+        ny = prevBottom + 36;
+      }
+      noteEl.style.top = ny + "px";
+      prevBottom = ny + nh;
+      notesMeta.push({ depth, el: noteEl, x: nx, y: ny, w: NOTE_W, h: nh });
+
+      requestAnimationFrame(() => noteEl.classList.add("visible"));
+    }
+
+    /* 3. Draw Apple Pencil connectors: Anchor -> L1, L1 -> L2, L2 -> L3 */
+    const n1 = notesMeta[0];
+    if (n1) {
+      const startX = isLeft ? (leadRect.left - 12) : (leadRect.right + 12);
+      const startY = leadRect.cy;
+      const endX = isLeft ? (n1.x + n1.w + 4) : (n1.x - 4);
+      const endY = n1.y + Math.min(44, n1.h * 0.35);
+      drawPencilCurve(startX, startY, endX, endY, "#D93829", false, animate, 0.24);
+    }
+    if (notesMeta[1]) {
+      const p = notesMeta[0];
+      const c = notesMeta[1];
+      const sx = p.x + (isLeft ? p.w * 0.35 : p.w * 0.65);
+      const sy = p.y + p.h + 2;
+      const ex = c.x + (isLeft ? c.w * 0.45 : c.w * 0.55);
+      const ey = c.y - 4;
+      drawPencilCurve(sx, sy, ex, ey, "#2563EB", false, true, 0.06);
+    }
+    if (notesMeta[2]) {
+      const p = notesMeta[1];
+      const c = notesMeta[2];
+      const sx = p.x + (isLeft ? p.w * 0.35 : p.w * 0.65);
+      const sy = p.y + p.h + 2;
+      const ex = c.x + (isLeft ? c.w * 0.45 : c.w * 0.55);
+      const ey = c.y - 4;
+      drawPencilCurve(sx, sy, ex, ey, "#7C3AED", false, true, 0.06);
+    }
+
+    /* 4. Frame camera comfortably around Resume Context + Active Notes */
+    const box = {
+      left: Math.min(isLeft ? n1.x : 0, ...notesMeta.map(m => m.x)),
+      right: Math.max(isLeft ? PAPER_W : (n1.x + n1.w), ...notesMeta.map(m => m.x + m.w)),
+      top: Math.min(aRect.top - 72, ...notesMeta.map(m => m.y - 24)),
+      bottom: Math.max(aRect.bottom + 72, ...notesMeta.map(m => m.y + m.h + 24))
+    };
+    updateHudState();
+    fitBox(box, 0.72, 1.06, animateCamera);
+  }
+
+  /* ---------- Overview Mode Rendering ---------- */
+  function glideToOverview(animateCamera = true) {
+    closePopover();
+    clearActiveStrokes();
+    state.mode = "overview";
+
+    const leftItems = [];
+    const rightItems = [];
+
+    BOARD_DATA.questions.forEach((q, idx) => {
+      const anchorEl = resumeSheet.querySelector(`[data-anchor="${q.anchorId}"]`) || resumeSheet;
+      const aRect = getWorldRect(anchorEl);
+      const item = { q, idx, aRect };
+      if (q.side === "left") leftItems.push(item);
+      else rightItems.push(item);
+    });
+
+    function layoutFlank(items, isLeft) {
+      items.sort((a, b) => a.aRect.cy - b.aRect.cy);
+      let cursorY = 12;
+      const x = isLeft ? -(FLANK_GAP + NOTE_W) : (PAPER_W + FLANK_GAP);
+      const placed = [];
+
+      items.forEach(({ q, idx, aRect }) => {
+        const noteEl = createStickyNoteEl(q, idx, q.levels[0], { overview: true });
+        noteEl.style.left = x + "px";
+        noteEl.style.top = "0px";
+        notesLayer.appendChild(noteEl);
+        const h = noteEl.offsetHeight;
+        const idealY = aRect.cy - h / 2;
+        const y = Math.max(cursorY, idealY);
+        noteEl.style.top = y + "px";
+        cursorY = y + h + 16;
+
+        requestAnimationFrame(() => noteEl.classList.add("visible"));
+
+        const sx = isLeft ? (aRect.left - 8) : (aRect.right + 8);
+        const sy = aRect.cy;
+        const ex = isLeft ? (x + NOTE_W + 4) : (x - 4);
+        const ey = y + Math.min(40, h * 0.42);
+        drawPencilCurve(sx, sy, ex, ey, "#64748B", true, false, 0);
+
+        placed.push({ left: x, right: x + NOTE_W, top: y, bottom: y + h });
+      });
+      return placed;
+    }
+
+    const placedAll = [
+      ...layoutFlank(leftItems, true),
+      ...layoutFlank(rightItems, false)
+    ];
+
+    const paperH = resumeSheet.offsetHeight;
+    const verdictH = verdictWrap.offsetHeight || 80;
+    const box = {
+      left: Math.min(0, ...placedAll.map(p => p.left)),
+      right: Math.max(PAPER_W, ...placedAll.map(p => p.right)),
+      top: Math.min(-verdictH - 18, ...placedAll.map(p => p.top)),
+      bottom: Math.max(paperH + 20, ...placedAll.map(p => p.bottom + 20))
+    };
+
+    updateHudState();
+    fitBox(box, 0.36, 0.92, animateCamera);
+  }
+
+  /* ---------- Navigation Actions ---------- */
+  function goToQuestion(idx, animateCamera = true) {
+    if (idx < 0 || idx >= BOARD_DATA.questions.length) return;
+    state.mode = "focus";
+    state.qIndex = idx;
+    state.openDepth = 1;
+    renderFocusQuestion(true, animateCamera);
+  }
+
+  function setOpenDepth(depth) {
+    const q = BOARD_DATA.questions[state.qIndex];
+    if (!q) return;
+    const clamped = Math.max(1, Math.min(q.levels.length, depth));
+    if (clamped === state.openDepth) return;
+    state.openDepth = clamped;
+    renderFocusQuestion(false, true);
+  }
+
+  btnPrev.addEventListener("click", () => {
+    if (state.mode === "focus" && state.qIndex > 0) goToQuestion(state.qIndex - 1, true);
+  });
+  btnNext.addEventListener("click", () => {
+    if (state.mode === "overview") {
+      goToQuestion(0, true);
+    } else if (state.qIndex < BOARD_DATA.questions.length - 1) {
+      goToQuestion(state.qIndex + 1, true);
+    }
+  });
+  btnOverview.addEventListener("click", () => {
+    if (state.mode === "overview") goToQuestion(state.qIndex, true);
+    else glideToOverview(true);
+  });
+
+  function zoomBy(factor, cx = window.innerWidth / 2, cy = window.innerHeight / 2) {
+    const b = getWorldBounds();
+    const minZoom = Math.max(0.36, Math.min(0.65, Math.min(
+      window.innerWidth / (b.maxX - b.minX),
+      window.innerHeight / (b.maxY - b.minY)
+    ) * 0.92));
+    const next = Math.max(minZoom, Math.min(1.75, state.scale * factor));
+    const ratio = next / state.scale;
+    state.tx = cx - (cx - state.tx) * ratio;
+    state.ty = cy - (cy - state.ty) * ratio;
+    state.scale = next;
+    applyCamera(false);
+  }
+
+  btnZoomIn.addEventListener("click", () => zoomBy(1.16));
+  btnZoomOut.addEventListener("click", () => zoomBy(1 / 1.16));
+  zoomLabel.addEventListener("click", () => {
+    if (state.mode === "overview") glideToOverview(true);
+    else renderFocusQuestion(false, true);
+  });
+
+  /* ---------- Freeform Pan & Pinch-Zoom Gestures ---------- */
+  const activePointers = new Map();
+  let isPanning = false;
+  let panStartX = 0;
+  let panStartY = 0;
+  let startTx = 0;
+  let startTy = 0;
+  let lastPinchDist = 0;
+
+  document.addEventListener("selectstart", (e) => e.preventDefault());
+
+  viewport.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    if (e.target.closest(".sticky-note, .verdict-card, .info-btn, [data-hl], #info-popover")) return;
+    e.preventDefault();
+    closePopover();
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    viewport.setPointerCapture(e.pointerId);
+
+    if (activePointers.size === 2) {
+      isPanning = false;
+      const pts = Array.from(activePointers.values());
+      lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      viewport.classList.remove("dragging");
+      return;
+    }
+    if (activePointers.size === 1) {
+      isPanning = true;
+      panStartX = e.clientX;
+      panStartY = e.clientY;
+      startTx = state.tx;
+      startTy = state.ty;
+      viewport.classList.add("dragging");
+    }
+  });
+
+  viewport.addEventListener("pointermove", (e) => {
+    if (!activePointers.has(e.pointerId)) return;
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (activePointers.size === 2) {
+      const pts = Array.from(activePointers.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      if (lastPinchDist > 8 && dist > 8) {
+        const midX = (pts[0].x + pts[1].x) / 2;
+        const midY = (pts[0].y + pts[1].y) / 2;
+        zoomBy(dist / lastPinchDist, midX, midY);
+      }
+      lastPinchDist = dist;
+      return;
+    }
+
+    if (!isPanning) return;
+    state.tx = startTx + (e.clientX - panStartX);
+    state.ty = startTy + (e.clientY - panStartY);
+    const { hitX, hitY } = clampCamera();
+    if (hitX) {
+      startTx = state.tx;
+      panStartX = e.clientX;
+    }
+    if (hitY) {
+      startTy = state.ty;
+      panStartY = e.clientY;
+    }
+    world.classList.remove("animate-cam");
+    world.style.transform = `translate3d(${state.tx}px, ${state.ty}px, 0) scale(${state.scale})`;
+  });
+
+  function endPan(e) {
+    activePointers.delete(e.pointerId);
+    if (activePointers.size < 2) lastPinchDist = 0;
+    if (activePointers.size === 1) {
+      const only = Array.from(activePointers.values())[0];
+      isPanning = true;
+      panStartX = only.x;
+      panStartY = only.y;
+      startTx = state.tx;
+      startTy = state.ty;
+    } else {
+      isPanning = false;
+      viewport.classList.remove("dragging");
+    }
+    try { viewport.releasePointerCapture(e.pointerId); } catch (_) {}
+  }
+  viewport.addEventListener("pointerup", endPan);
+  viewport.addEventListener("pointercancel", endPan);
+
+  viewport.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    closePopover();
+    if (e.ctrlKey || e.metaKey) {
+      const factor = Math.exp(-e.deltaY * 0.008);
+      zoomBy(factor, e.clientX, e.clientY);
+    } else {
+      state.tx -= e.deltaX;
+      state.ty -= e.deltaY;
+      applyCamera(false);
+    }
+  }, { passive: false });
+
+  popClose.addEventListener("click", closePopover);
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("#info-popover, .info-btn")) closePopover();
+  });
+
+  /* ---------- Keyboard Shortcuts ---------- */
+  document.addEventListener("keydown", (e) => {
+    if (e.target.matches("input, textarea")) return;
+    if (e.key === "Escape") {
+      closePopover();
+    } else if (e.key === "ArrowRight" || e.key === " ") {
+      e.preventDefault();
+      btnNext.click();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      btnPrev.click();
+    } else if (e.key === "o" || e.key === "O") {
+      btnOverview.click();
+    } else if (e.key === "2" && state.mode === "focus") {
+      setOpenDepth(state.openDepth >= 2 ? 1 : 2);
+    } else if (e.key === "3" && state.mode === "focus") {
+      setOpenDepth(state.openDepth >= 3 ? 2 : 3);
+    } else if ((e.key === "i" || e.key === "I") && state.mode === "focus") {
+      const openNotes = notesLayer.querySelectorAll(".sticky-note");
+      const last = openNotes[openNotes.length - 1];
+      if (last) last.querySelector(".info-btn").click();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (state.mode === "overview") glideToOverview(false);
+    else renderFocusQuestion(false, false);
+  });
+
+  /* ---------- Boot ---------- */
+  renderVerdict();
+  renderResume();
+  renderHud();
+  requestAnimationFrame(() => {
+    goToQuestion(0, false);
+  });
+})();
+</script>
+</body>
+</html>
