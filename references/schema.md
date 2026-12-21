@@ -131,7 +131,7 @@ You can embed markers and clickable links inside ANY `resume` text field (`subti
   - `15–20 分钟`: 4–5 groups × 2 levels (8–10 questions)
   - `30–40 分钟` (default): 7–8 groups × 3 levels (21–24 questions)
   - `45–60 分钟`: 9–11 groups × 3 levels (27–33 questions)
-- `question.anchorId` / `question.anchorIds`: Primary resume anchor(s) circled in crimson for Level 1.
-- `level.anchorId` / `level.anchorIds` (optional on L1/L2/L3): Whenever a follow-up layer probes a **different** resume phrase—or when one layer touches **multiple** phrases—specify `anchorId` or `anchorIds: ["a", "b"]` on that level. Level 2 draws cobalt-blue circles & arrows; Level 3 draws plum-purple circles & arrows, and the camera automatically frames all active anchors together.
+- `question.anchorId` / `question.anchorIds`: Primary resume anchor(s) circled in crimson for **Level 1 specifically** — MUST match the exact fact Level 1 asks about (never put a Level 2 or Level 3 phrase on Level 1's anchor).
+- `level.anchorId` / `level.anchorIds` (required whenever L2/L3 probes a different or additional resume phrase): Whenever a follow-up layer probes a **different** resume phrase—or when one layer touches **multiple** phrases—specify `anchorId` or `anchorIds: ["a", "b"]` on that level. Level 2 draws cobalt-blue circles & arrows; Level 3 draws plum-purple circles & arrows, and the camera automatically frames all active anchors together.
 - `question.levels`: Ordered `[1, 2, 3]` (2 levels for 15–20 min quick screens).
 - Spoken questions: 10–22 natural spoken characters, one sharp point per question, zero HR cliché filler, zero buzzword cramming, grounded strictly in THIS resume + provided JD + reference materials.

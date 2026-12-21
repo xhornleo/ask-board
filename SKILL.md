@@ -50,6 +50,10 @@ Turn any candidate resume (image, PDF, Markdown, or pasted text) plus optional j
   - **30–40 min standard interview (default)**: 7–8 groups × 3 levels (21–24 spoken questions)
   - **45–60 min deep-dive / final round**: 9–11 groups × 3 levels (27–33 spoken questions)
 - Include a `minutes` estimate on each group whose sum matches `meta.interviewDuration`.
+- **Strict 1-to-1 Semantic Anchor Alignment (Zero Misplaced Circles)**:
+  - **Level 1's `anchorId` / `anchorIds` MUST wrap the exact resume phrase that Level 1's question directly asks about**—NEVER bind Level 1 to a phrase that belongs to Level 2 or Level 3.
+  - **Whenever Level 2 or Level 3 probes a different resume phrase (or multiple phrases), ALWAYS attach `anchorId` / `anchorIds` on that level** so expanding L2 draws cobalt-blue circles and expanding L3 draws plum-purple circles directly on the exact facts they ask about.
+  - Before rendering, cross-check every level's spoken question against its anchored resume text to confirm they refer to the exact same fact.
 - Place exact inline anchor markers (`{{anchor:q1|...}}`) and optional persistent highlight markers (`{{hl:strength:q2|...}}` or `{{hl:risk:q1|...}}`) inside the resume text.
 - Keep spoken questions zero-leak; place all private evaluation criteria, JD alignment points, and pass/warn cues inside each layer's `info` object.
 
