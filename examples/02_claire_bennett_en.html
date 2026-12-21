@@ -108,7 +108,7 @@
     left: -1200px;
     top: -600px;
     width: 3200px;
-    height: 4600px;
+    height: 9600px;
     overflow: visible;
     pointer-events: none;
     z-index: 30;
@@ -465,8 +465,35 @@
     border-radius: 3px;
     transition: background-color 0.25s ease;
   }
-  .q-anchor.is-active {
+  .q-anchor.is-active,
+  .q-anchor.is-active-l1 {
     background-color: rgba(217, 56, 41, 0.07);
+  }
+  .q-anchor.is-active-l2 {
+    background-color: rgba(37, 99, 235, 0.08);
+  }
+  .q-anchor.is-active-l3 {
+    background-color: rgba(124, 58, 237, 0.08);
+  }
+
+  .resume-link {
+    color: #1D63ED;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(29, 99, 237, 0.32);
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    border-radius: 3px;
+    padding: 0 1px;
+  }
+  .resume-link:hover {
+    color: #1449B8;
+    border-bottom-color: #1449B8;
+    background-color: rgba(29, 99, 237, 0.08);
+  }
+  .resume-link::after {
+    content: " ↗";
+    font-size: 0.82em;
+    opacity: 0.72;
   }
 
   /* Sticky Notes Layer (Lives outside Resume Flanks) */
@@ -1455,7 +1482,10 @@ const BOARD_DATA = {
       popPass: "过关听感",
       popWarn: "警报信号",
       popEmpty: "暂无额外小抄",
-      shortcuts: "快捷键：← / → 切题 · 2 / 3 展开追问 · I 小抄 · O 全景 · 拖拽平移"
+      zoomOutTitle: "缩小",
+      zoomResetTitle: "点击复位视角",
+      zoomInTitle: "放大",
+      shortcuts: "快捷键：← / → 切题 · 1 / 2 / 3 追问层级 · I 小抄 · O 全景 · 拖拽平移"
     },
     en: {
       verdictExpand: "Expand Verdict ▾",
@@ -1493,7 +1523,10 @@ const BOARD_DATA = {
       popPass: "Strong Signal",
       popWarn: "Red Flag",
       popEmpty: "No notes",
-      shortcuts: "Keys: ← / → Step · 2 / 3 Follow-ups · I Cue · O Overview · Drag to pan"
+      zoomOutTitle: "Zoom out",
+      zoomResetTitle: "Reset view",
+      zoomInTitle: "Zoom in",
+      shortcuts: "Keys: ← / → Step · 1 / 2 / 3 Depth · I Cue · O Overview · Drag to pan"
     },
     es: {
       verdictExpand: "Ver evaluación ▾",
@@ -1531,7 +1564,10 @@ const BOARD_DATA = {
       popPass: "Señal positiva",
       popWarn: "Señal de alerta",
       popEmpty: "Sin notas",
-      shortcuts: "Teclas: ← / → Cambiar · 2 / 3 Repreguntas · I Guía · O Vista general · Arrastrar"
+      zoomOutTitle: "Alejar",
+      zoomResetTitle: "Restablecer vista",
+      zoomInTitle: "Acercar",
+      shortcuts: "Teclas: ← / → Cambiar · 1 / 2 / 3 Niveles · I Guía · O Vista general · Arrastrar"
     }
   };
   const LANG = I18N[BOARD_DATA.meta && BOARD_DATA.meta.lang] ? BOARD_DATA.meta.lang : "zh";
@@ -1543,6 +1579,9 @@ const BOARD_DATA = {
   const shortcutHintEl = document.querySelector(".shortcut-hint");
   if (shortcutHintEl) shortcutHintEl.textContent = T.shortcuts;
   btnPrev.textContent = T.prevBtn;
+  btnZoomOut.title = T.zoomOutTitle;
+  zoomLabel.title = T.zoomResetTitle;
+  btnZoomIn.title = T.zoomInTitle;
 
   const state = {
     mode: "focus",          // "focus" | "overview"
@@ -1563,9 +1602,48 @@ const BOARD_DATA = {
       .replace(/"/g, "&quot;");
   }
 
-  /* Parse nested {{anchor:id|...}} and {{hl:strength|risk:qid|...}} safely */
+  /* Parse Markdown links [label](url), bare URLs, and nested {{anchor:...}} / {{hl:...}} safely */
+  function sanitizeUrl(rawUrl) {
+    const trimmed = String(rawUrl || "").replace(/&amp;/g, "&").trim();
+    if (!trimmed) return "";
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    if (/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(\/[^\s]*)?$/.test(trimmed)) return "https://" + trimmed;
+    return "";
+  }
+
   function parseInlineMarkup(raw) {
     let text = escapeHtml(raw);
+    const linkPlaceholders = [];
+    const stashLink = (href, label) => {
+      const safeHref = sanitizeUrl(href);
+      if (!safeHref) return label;
+      const idx = linkPlaceholders.length;
+      linkPlaceholders.push(
+        `<a class="resume-link" href="${escapeHtml(safeHref)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+      );
+      return `\u0000LINK${idx}\u0000`;
+    };
+
+    /* 1. Explicit Markdown links: [label](https://...) or [label](domain.tld/path) */
+    text = text.replace(/\[([^\[\]]+)\]\((https?:\/\/[^\s)]+|[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\/[^\s)]*)\)/g, (_, label, url) => {
+      return stashLink(url, label);
+    });
+
+    /* 2. Bare https:// or http:// URLs */
+    text = text.replace(/(https?:\/\/[^\s<>"'{}|，。；：、！？）】》]+)/g, (url) => {
+      const clean = url.replace(/[.,;:!?)]+$/, "");
+      const trail = url.slice(clean.length);
+      return stashLink(clean, clean) + trail;
+    });
+
+    /* 3. Bare domain/path URLs & known portfolio subdomains (excluding emails with @) */
+    text = text.replace(/(^|[^@\w/.:-])((?:[a-zA-Z0-9-]+\.)+(?:com|cn|net|org|io|me|dev|app|xyz|site|online|design|ai|co|cc|tv|gg|im|to)\/[^\s<>"'{}|，。；：、！？）】》]+|(?:[a-zA-Z0-9-]+\.)+(?:github\.io|vercel\.app|netlify\.app|notion\.site|framer\.website|read\.cv|itch\.io))/gi, (_, lead, url) => {
+      const clean = url.replace(/[.,;:!?)]+$/, "");
+      const trail = url.slice(clean.length);
+      return lead + stashLink(clean, clean) + trail;
+    });
+
+    /* 4. Nested {{anchor:id|...}} and {{hl:strength|risk:qid|...}} */
     const tokenRe = /\{\{(anchor|hl):([a-zA-Z0-9_:-]+)\|([^{}]*)\}\}/g;
     let prev;
     let guard = 0;
@@ -1581,7 +1659,10 @@ const BOARD_DATA = {
         return `<span class="hl-${tone}" data-hl="${tone}" data-qid="${qid}">${inner}</span>`;
       });
       guard++;
-    } while (text !== prev && guard < 6);
+    } while (text !== prev && guard < 8);
+
+    /* 5. Restore stashed <a> links */
+    text = text.replace(/\u0000LINK(\d+)\u0000/g, (_, idx) => linkPlaceholders[Number(idx)] || "");
     return text;
   }
 
@@ -1658,16 +1739,16 @@ const BOARD_DATA = {
 
   function renderResume() {
     const r = BOARD_DATA.resume;
-    const contactsHtml = (r.contacts || []).map(c => `<span class="contact-pill">${escapeHtml(c)}</span>`).join("");
+    const contactsHtml = (r.contacts || []).map(c => `<span class="contact-pill">${parseInlineMarkup(c)}</span>`).join("");
     const sectionsHtml = (r.sections || []).map(sec => {
       const entriesHtml = (sec.entries || []).map(en => {
-        const tagsHtml = (en.tags || []).map(t => `<span class="entry-tag">${escapeHtml(t)}</span>`).join("");
+        const tagsHtml = (en.tags || []).map(t => `<span class="entry-tag">${parseInlineMarkup(t)}</span>`).join("");
         const bulletsHtml = (en.bullets || []).map(b => `<li>${parseInlineMarkup(b)}</li>`).join("");
         return `
           <div class="entry-block">
             <div class="entry-head">
               <div class="entry-org">${parseInlineMarkup(en.org || "")}</div>
-              <div class="entry-period">${escapeHtml(en.period || "")}</div>
+              <div class="entry-period">${parseInlineMarkup(en.period || "")}</div>
             </div>
             ${(en.role || tagsHtml) ? `
               <div class="entry-sub">
@@ -1680,7 +1761,7 @@ const BOARD_DATA = {
       }).join("");
       return `
         <section class="resume-section">
-          <h2 class="section-title">${escapeHtml(sec.title)}</h2>
+          <h2 class="section-title">${parseInlineMarkup(sec.title)}</h2>
           ${entriesHtml}
         </section>
       `;
@@ -1694,13 +1775,20 @@ const BOARD_DATA = {
       <div class="resume-header">
         <div class="resume-name-row">
           <h1 class="resume-name">${escapeHtml(r.name || "")}</h1>
-          <span class="resume-subtitle">${escapeHtml(r.subtitle || "")}</span>
+          <span class="resume-subtitle">${parseInlineMarkup(r.subtitle || "")}</span>
         </div>
         ${contactsHtml ? `<div class="resume-contacts">${contactsHtml}</div>` : ""}
         ${r.summary ? `<div class="resume-summary">${parseInlineMarkup(r.summary)}</div>` : ""}
       </div>
       ${sectionsHtml}
     `;
+
+    /* Keep portfolio/demo links clickable without triggering highlight jump */
+    resumeSheet.querySelectorAll("a.resume-link").forEach(a => {
+      a.addEventListener("click", (e) => {
+        e.stopPropagation();
+      });
+    });
 
     /* Bind click & hover tooltip on persistent highlights */
     resumeSheet.querySelectorAll("[data-hl]").forEach(el => {
@@ -1844,7 +1932,8 @@ const BOARD_DATA = {
   function clearActiveStrokes() {
     svgLayer.innerHTML = "";
     notesLayer.innerHTML = "";
-    resumeSheet.querySelectorAll(".q-anchor.is-active").forEach(el => el.classList.remove("is-active"));
+    resumeSheet.querySelectorAll(".q-anchor.is-active, .q-anchor.is-active-l1, .q-anchor.is-active-l2, .q-anchor.is-active-l3")
+      .forEach(el => el.classList.remove("is-active", "is-active-l1", "is-active-l2", "is-active-l3"));
   }
 
   function getWorldClientRects(el) {
@@ -2118,29 +2207,33 @@ const BOARD_DATA = {
     infoPopover.style.top = top + "px";
   }
 
+  function getLevelAnchorIds(q, lvlObj, depth) {
+    const raw = [];
+    if (lvlObj && lvlObj.anchorId) raw.push(lvlObj.anchorId);
+    if (lvlObj && Array.isArray(lvlObj.anchorIds)) raw.push(...lvlObj.anchorIds);
+    if (depth === 1) {
+      if (q.anchorId) raw.push(q.anchorId);
+      if (Array.isArray(q.anchorIds)) raw.push(...q.anchorIds);
+    }
+    return Array.from(new Set(raw.filter(Boolean)));
+  }
+
   /* ---------- Focus Mode Rendering ---------- */
-  function renderFocusQuestion(animate = true, animateCamera = true) {
+  function renderFocusQuestion(animate = true, animateCamera = true, newlyOpenedDepth = 0) {
     closePopover();
     clearActiveStrokes();
 
     const q = BOARD_DATA.questions[state.qIndex];
     if (!q) return;
 
-    const anchorEl = resumeSheet.querySelector(`[data-anchor="${q.anchorId}"]`) || resumeSheet;
-    if (anchorEl !== resumeSheet) {
-      anchorEl.classList.add("is-active");
-    }
-    const aRect = getWorldRect(anchorEl);
+    const LAYER_COLORS = { 1: "#D93829", 2: "#2563EB", 3: "#7C3AED" };
     const side = q.side === "left" ? "left" : "right";
     const isLeft = side === "left";
 
-    /* 1. Draw Apple Pencil crimson stroke around exact resume phrase */
-    let leadRect = aRect;
-    if (anchorEl !== resumeSheet) {
-      leadRect = drawPencilCircle(anchorEl, "#D93829", animate) || aRect;
-    }
+    const primaryAnchorEl = resumeSheet.querySelector(`[data-anchor="${q.anchorId}"]`) || resumeSheet;
+    const primaryRect = getWorldRect(primaryAnchorEl);
 
-    /* 2. Place L1 (and open L2, L3) sticky notes outside resume flank */
+    /* 1. Place L1 (and open L2, L3) sticky notes outside resume flank */
     const baseNoteX = isLeft ? -(FLANK_GAP + NOTE_W) : (PAPER_W + FLANK_GAP);
     const notesMeta = [];
     let prevBottom = 0;
@@ -2157,26 +2250,50 @@ const BOARD_DATA = {
       const nh = noteEl.offsetHeight;
       let ny;
       if (depth === 1) {
-        ny = Math.max(16, aRect.cy - nh * 0.45);
+        ny = Math.max(16, primaryRect.cy - nh * 0.45);
       } else {
         ny = prevBottom + 36;
       }
       noteEl.style.top = ny + "px";
       prevBottom = ny + nh;
-      notesMeta.push({ depth, el: noteEl, x: nx, y: ny, w: NOTE_W, h: nh });
+      notesMeta.push({ depth, lvlObj, el: noteEl, x: nx, y: ny, w: NOTE_W, h: nh });
 
       requestAnimationFrame(() => noteEl.classList.add("visible"));
     }
 
-    /* 3. Draw Apple Pencil connectors: Anchor -> L1, L1 -> L2, L2 -> L3 */
-    const n1 = notesMeta[0];
-    if (n1) {
-      const startX = isLeft ? (leadRect.left - 12) : (leadRect.right + 12);
-      const startY = leadRect.cy;
-      const endX = isLeft ? (n1.x + n1.w + 4) : (n1.x - 4);
-      const endY = n1.y + Math.min(44, n1.h * 0.35);
-      drawPencilCurve(startX, startY, endX, endY, "#D93829", false, animate, 0.24);
-    }
+    /* 2. Draw Apple Pencil circles + connectors for EVERY open layer that has resume anchor(s) */
+    const allAnchorRects = [primaryRect];
+    notesMeta.forEach((m) => {
+      const depth = m.depth;
+      const color = LAYER_COLORS[depth] || "#D93829";
+      const shouldAnim = (animate && depth === 1) || (newlyOpenedDepth === depth);
+      const anchorIds = getLevelAnchorIds(q, m.lvlObj, depth);
+      const anchorItems = [];
+      anchorIds.forEach(aid => {
+        resumeSheet.querySelectorAll(`[data-anchor="${aid}"]`).forEach(el => {
+          anchorItems.push({ el, rect: getWorldRect(el) });
+        });
+      });
+      /* Sort top-to-bottom so multi-anchor connectors never cross */
+      anchorItems.sort((a, b) => a.rect.cy - b.rect.cy);
+
+      anchorItems.forEach(({ el, rect: elRect }, idx) => {
+        el.classList.add("is-active", `is-active-l${depth}`);
+        allAnchorRects.push(elRect);
+        const leadRect = drawPencilCircle(el, color, shouldAnim) || elRect;
+
+        const startX = isLeft ? (leadRect.left - 12) : (leadRect.right + 12);
+        const startY = leadRect.cy;
+        const endX = isLeft ? (m.x + m.w + 4) : (m.x - 4);
+        const spread = anchorItems.length > 1
+          ? (0.24 + (idx / (anchorItems.length - 1)) * 0.48)
+          : 0.35;
+        const endY = m.y + Math.min(m.h - 24, Math.max(24, m.h * spread));
+        drawPencilCurve(startX, startY, endX, endY, color, false, shouldAnim, shouldAnim ? (0.18 + idx * 0.08) : 0);
+      });
+    });
+
+    /* 3. Draw vertical hierarchy connectors L1 -> L2 -> L3 */
     if (notesMeta[1]) {
       const p = notesMeta[0];
       const c = notesMeta[1];
@@ -2184,7 +2301,7 @@ const BOARD_DATA = {
       const sy = p.y + p.h + 2;
       const ex = c.x + (isLeft ? c.w * 0.45 : c.w * 0.55);
       const ey = c.y - 4;
-      drawPencilCurve(sx, sy, ex, ey, "#2563EB", false, true, 0.06);
+      drawPencilCurve(sx, sy, ex, ey, "#2563EB", false, newlyOpenedDepth === 2, 0.04);
     }
     if (notesMeta[2]) {
       const p = notesMeta[1];
@@ -2193,18 +2310,19 @@ const BOARD_DATA = {
       const sy = p.y + p.h + 2;
       const ex = c.x + (isLeft ? c.w * 0.45 : c.w * 0.55);
       const ey = c.y - 4;
-      drawPencilCurve(sx, sy, ex, ey, "#7C3AED", false, true, 0.06);
+      drawPencilCurve(sx, sy, ex, ey, "#7C3AED", false, newlyOpenedDepth === 3, 0.04);
     }
 
-    /* 4. Frame camera comfortably around Resume Context + Active Notes */
+    /* 4. Frame camera comfortably around ALL active resume anchors + active notes */
+    const n1 = notesMeta[0];
     const box = {
       left: Math.min(isLeft ? n1.x : 0, ...notesMeta.map(m => m.x)),
       right: Math.max(isLeft ? PAPER_W : (n1.x + n1.w), ...notesMeta.map(m => m.x + m.w)),
-      top: Math.min(aRect.top - 72, ...notesMeta.map(m => m.y - 24)),
-      bottom: Math.max(aRect.bottom + 72, ...notesMeta.map(m => m.y + m.h + 24))
+      top: Math.min(...allAnchorRects.map(r => r.top - 64), ...notesMeta.map(m => m.y - 24)),
+      bottom: Math.max(...allAnchorRects.map(r => r.bottom + 64), ...notesMeta.map(m => m.y + m.h + 24))
     };
     updateHudState();
-    fitBox(box, 0.72, 1.06, animateCamera);
+    fitBox(box, 0.58, 1.06, animateCamera);
   }
 
   /* ---------- Overview Mode Rendering ---------- */
@@ -2269,7 +2387,7 @@ const BOARD_DATA = {
     };
 
     updateHudState();
-    fitBox(box, 0.36, 0.92, animateCamera);
+    fitBox(box, 0.18, 0.92, animateCamera);
   }
 
   /* ---------- Navigation Actions ---------- */
@@ -2286,8 +2404,9 @@ const BOARD_DATA = {
     if (!q) return;
     const clamped = Math.max(1, Math.min(q.levels.length, depth));
     if (clamped === state.openDepth) return;
+    const newlyOpened = clamped > state.openDepth ? clamped : 0;
     state.openDepth = clamped;
-    renderFocusQuestion(false, true);
+    renderFocusQuestion(false, true, newlyOpened);
   }
 
   btnPrev.addEventListener("click", () => {
@@ -2307,7 +2426,7 @@ const BOARD_DATA = {
 
   function zoomBy(factor, cx = window.innerWidth / 2, cy = window.innerHeight / 2) {
     const b = getWorldBounds();
-    const minZoom = Math.max(0.36, Math.min(0.65, Math.min(
+    const minZoom = Math.max(0.18, Math.min(0.65, Math.min(
       window.innerWidth / (b.maxX - b.minX),
       window.innerHeight / (b.maxY - b.minY)
     ) * 0.92));
@@ -2339,7 +2458,7 @@ const BOARD_DATA = {
 
   viewport.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
-    if (e.target.closest(".sticky-note, .verdict-card, .info-btn, [data-hl], #info-popover")) return;
+    if (e.target.closest("a, .sticky-note, .verdict-card, .info-btn, [data-hl], #info-popover")) return;
     e.preventDefault();
     closePopover();
     activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -2433,7 +2552,7 @@ const BOARD_DATA = {
 
   /* ---------- Keyboard Shortcuts ---------- */
   document.addEventListener("keydown", (e) => {
-    if (e.target.matches("input, textarea")) return;
+    if (e.target && e.target.matches && e.target.matches("input, textarea")) return;
     if (e.key === "Escape") {
       closePopover();
     } else if (e.key === "ArrowRight" || e.key === " ") {
@@ -2444,6 +2563,8 @@ const BOARD_DATA = {
       btnPrev.click();
     } else if (e.key === "o" || e.key === "O") {
       btnOverview.click();
+    } else if (e.key === "1" && state.mode === "focus") {
+      setOpenDepth(1);
     } else if (e.key === "2" && state.mode === "focus") {
       setOpenDepth(state.openDepth >= 2 ? 1 : 2);
     } else if (e.key === "3" && state.mode === "focus") {

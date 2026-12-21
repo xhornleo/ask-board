@@ -49,6 +49,10 @@ def validate_data(data: dict) -> list[str]:
     if errors:
         return errors
 
+    lang = data.get("meta", {}).get("lang")
+    if lang is not None and lang not in ("zh", "en", "es"):
+        errors.append(f"Unsupported meta.lang `{lang}` (expected `zh`, `en`, or `es`).")
+
     questions = data.get("questions", [])
     if not isinstance(questions, list) or not questions:
         errors.append("`questions` must be a non-empty list.")
@@ -66,6 +70,10 @@ def validate_data(data: dict) -> list[str]:
         else:
             seen_qids.add(qid)
 
+        side = q.get("side")
+        if side is not None and side not in ("left", "right"):
+            errors.append(f"Question {qid or idx} has invalid `side` `{side}` (expected `left` or `right`).")
+
         anchor_id = q.get("anchorId")
         if not anchor_id:
             errors.append(f"Question {qid or idx} missing `anchorId`.")
@@ -73,6 +81,16 @@ def validate_data(data: dict) -> list[str]:
             errors.append(
                 f"Question {qid or idx} references anchorId `{anchor_id}` not found in resume markup."
             )
+        extra_aids = q.get("anchorIds")
+        if extra_aids is not None:
+            if not isinstance(extra_aids, list):
+                errors.append(f"Question {qid or idx} `anchorIds` must be a list.")
+            else:
+                for extra_aid in extra_aids:
+                    if extra_aid not in anchors:
+                        errors.append(
+                            f"Question {qid or idx} references anchorIds entry `{extra_aid}` not found in resume markup."
+                        )
 
         levels = q.get("levels", [])
         if not isinstance(levels, list) or not levels:
@@ -83,10 +101,46 @@ def validate_data(data: dict) -> list[str]:
                 errors.append(f"Question {qid or idx} level #{l_idx} missing `question` text.")
             if not isinstance(lvl.get("info"), dict):
                 errors.append(f"Question {qid or idx} level #{l_idx} missing `info` dict.")
+            lvl_aids = []
+            if lvl.get("anchorId"):
+                lvl_aids.append(lvl["anchorId"])
+            raw_lvl_aids = lvl.get("anchorIds")
+            if raw_lvl_aids is not None:
+                if not isinstance(raw_lvl_aids, list):
+                    errors.append(f"Question {qid or idx} level #{l_idx} `anchorIds` must be a list.")
+                else:
+                    lvl_aids.extend(raw_lvl_aids)
+            for laid in lvl_aids:
+                if laid not in anchors:
+                    errors.append(
+                        f"Question {qid or idx} level #{l_idx} references anchor `{laid}` not found in resume markup."
+                    )
 
     orphan_hl = sorted(qid for qid in hl_qids if qid not in seen_qids)
     for qid in orphan_hl:
         errors.append(f"Highlight marker references unknown question id `{qid}`.")
+
+    # Verify all {{anchor:...}} / {{hl:...}} markers are well-formed with zero leftover braces
+    token_re = re.compile(r"\{\{(anchor|hl):([a-zA-Z0-9_:-]+)\|([^{}]*)\}\}")
+
+    def check_well_formed(value, path_label="resume"):
+        if isinstance(value, str):
+            text = value
+            for _ in range(8):
+                nxt = token_re.sub(r"\3", text)
+                if nxt == text:
+                    break
+                text = nxt
+            if "{{" in text or "}}" in text:
+                errors.append(f"Malformed or unclosed markup token in `{path_label}`: {value[:80]}")
+        elif isinstance(value, list):
+            for i, item in enumerate(value):
+                check_well_formed(item, f"{path_label}[{i}]")
+        elif isinstance(value, dict):
+            for k, item in value.items():
+                check_well_formed(item, f"{path_label}.{k}")
+
+    check_well_formed(data["resume"])
 
     return errors
 

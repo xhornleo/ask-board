@@ -74,6 +74,7 @@ The renderer script (`scripts/render_board.py`) accepts a single UTF-8 JSON file
         },
         {
           "level": 2,
+          "anchorId": "q1_l2",
           "question": "刚把留存拉起来五个月，怎么考虑现在看新机会？",
           "info": {
             "anchor": "接手当前核心项目时间不长，需核实项目健康度与个人稳定性。",
@@ -100,7 +101,7 @@ The renderer script (`scripts/render_board.py`) accepts a single UTF-8 JSON file
 
 ## Inline Markup Syntax Inside `resume` Strings
 
-You can embed two lightweight markers inside `summary`, `org`, `role`, or `bullets` strings:
+You can embed markers and clickable links inside ANY `resume` text field (`subtitle`, `contacts`, `summary`, `section.title`, `org`, `period`, `role`, `tags`, `bullets`):
 
 1. **Question Anchor** (where the active Apple Pencil crimson stroke wraps):
    - `{{anchor:<anchorId>|exact text}}`
@@ -109,18 +110,28 @@ You can embed two lightweight markers inside `summary`, `org`, `role`, or `bulle
    - Strength (pale mint highlighter): `{{hl:strength:<questionId>|exact text}}`
    - Risk / probe point (coral-red wavy underline): `{{hl:risk:<questionId>|exact text}}`
    - Every `<questionId>` referenced in `hl` MUST match an existing `question.id`.
-3. **Nesting**:
-   - Either `{{anchor:q1|{{hl:risk:q1|text}}}}` or `{{hl:risk:q1|{{anchor:q1|text}}}}` is supported.
+3. **Clickable Portfolio & Project Links**:
+   - Explicit Markdown link: `[作品集 / Demo](https://example.com/demo)`
+   - Bare URLs (`https://...`, `github.com/...`, `figma.com/...`, `notion.so/...`, `feishu.cn/...`, `*.xyz/...`, etc.) are also auto-linked cleanly and open in a new tab on click without triggering canvas drag.
+4. **Nesting**:
+   - Either `{{anchor:q1|{{hl:risk:q1|text}}}}` or `{{hl:risk:q1|{{anchor:q1|text}}}}` is supported, and links may be placed inside them safely.
    - Keep anchored spans concise (4 to 24 characters) so the Apple Pencil crimson circle looks crisp.
 
 ## Field Value Conventions
 
 - `verdict.badgeTone`: `"recommend"` (emerald), `"strong"` (blue), `"caution"` (amber), or `"pass"` (rose).
+- `verdict.comparison`: Optional. Include ONLY when the user explicitly provided peer candidates or reference materials for this interview; omit (`""`) otherwise.
 - `question.side`: `"left"` or `"right"`. Balance left and right counts so Overview mode stays symmetrical.
 - `question.minutes`: Optional integer suggesting minutes for this topic.
+- **Strict 3-Phase Question Order**:
+  1. `开场暖场` (1 group, anchored on top summary/profile)
+  2. `项目经历 · 由远及近` (core body, ordered strictly from earliest experience to most recent experience — no random jumping)
+  3. `个人能力与创新` (1–2 groups, anchored on core skills, AI tooling, or innovation tied to the resume & JD)
 - **Duration scaling**:
   - `15–20 分钟`: 4–5 groups × 2 levels (8–10 questions)
-  - `30–40 分钟` (default): 8–9 groups × 3 levels (24–27 questions)
-  - `45–60 分钟`: 10–12 groups × 3 levels (30–36 questions)
+  - `30–40 分钟` (default): 7–8 groups × 3 levels (21–24 questions)
+  - `45–60 分钟`: 9–11 groups × 3 levels (27–33 questions)
+- `question.anchorId` / `question.anchorIds`: Primary resume anchor(s) circled in crimson for Level 1.
+- `level.anchorId` / `level.anchorIds` (optional on L1/L2/L3): Whenever a follow-up layer probes a **different** resume phrase—or when one layer touches **multiple** phrases—specify `anchorId` or `anchorIds: ["a", "b"]` on that level. Level 2 draws cobalt-blue circles & arrows; Level 3 draws plum-purple circles & arrows, and the camera automatically frames all active anchors together.
 - `question.levels`: Ordered `[1, 2, 3]` (2 levels for 15–20 min quick screens).
-- Spoken questions: 10–22 Chinese characters (or concise spoken English), natural conversational tone, zero leakage of internal strategy or targets.
+- Spoken questions: 10–22 natural spoken characters, one sharp point per question, zero HR cliché filler, zero buzzword cramming, grounded strictly in THIS resume + provided JD + reference materials.

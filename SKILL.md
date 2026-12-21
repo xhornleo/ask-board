@@ -18,30 +18,40 @@ Turn any candidate resume (image, PDF, Markdown, or pasted text) plus optional j
 1. **Bounded Freeform Canvas**: Light dot-grid pan/zoom canvas with generous finite bounds, zero-jitter wall stops, iPad two-finger pinch zoom, full-page anti-selection lock, a clean unified white resume sheet in the center, and a collapsible verdict card taped above the top edge.
 2. **Dual-Layer Pencil Strokes**:
    - **Persistent subtle layer**: Pale mint-green highlighter marks for strengths (`strength`) and coral-red wavy underlines for risks (`risk`) remain quietly on the resume; clicking any mark jumps straight to its linked question.
-   - **Active focus layer**: Stepping to a question clears the previous question's crimson circle, connector arrow, and sticky notes, glides the camera to the target resume anchor, and animates a fresh Apple Pencil crimson stroke, curved arrow, and handwritten sticky note.
+   - **Active focus layer (per-level & multi-point strokes)**: Stepping to a question clears previous strokes, glides the camera to the target anchor(s), and animates crimson Apple Pencil strokes for Level 1. Expanding Level 2 or Level 3 automatically draws matching cobalt-blue (L2) or plum-purple (L3) circles and arrows onto any distinct resume phrases that follow-up probes, and supports circling multiple resume points (`anchorIds`) for a single question layer.
 3. **1 → 2 → 3 Branching Follow-Up Tree**:
    - **Level 1**: Ultra-short, spoken, zero-leak primary question pinned outside the resume margin.
    - **Level 2**: Expandable hand-drawn branch for deeper probing once the candidate answers.
    - **Level 3**: Expandable hand-drawn branch for stress-testing, red-line checking, or scenario transfer.
    - **Private `i` Cheat Sheet Popover**: Every layer carries an `i` button revealing the resume anchor, benchmarks, and pass/red-flag listen cues without cluttering the canvas or leaking strategy.
 4. **Minimal Pure Cue-Board**: No form inputs, scoring widgets, or distractions. Only step navigation, L2/L3 branch expansion, `i` popovers, pan/zoom, and one-click Overview mode.
-5. **Universal & Context-Aware**: Works for any role, language, or industry. Automatically inherits JD criteria, benchmarks, and peer comparisons already present in the current conversation when available, and incorporates any extra questions supplied by the user.
+5. **Strictly Scoped to Provided Inputs**: Base every question and cheat sheet strictly on the **candidate's resume**, the **explicitly provided JD**, and any **reference materials or custom questions given for this interview**. NEVER pull unrelated benchmarks, prior candidates, or leftover assumptions from earlier chat turns unless the user explicitly asks to include them.
 
 ## Workflow
 
-### Step 1: Parse the Resume Faithfully
+### Step 1: Parse the Resume Faithfully (Zero Compression & Full Links)
 - If the resume is a tall or compressed screenshot where small print is hard to read, slice and upscale it into readable bands before transcribing. Never guess blurry numbers, company names, or dates.
-- Transcribe the full meaningful text of the resume into structured JSON sections (header, summary, experience, projects, education, skills) so the interviewer can cross-check every detail on the unified paper sheet.
+- **Preserve 100% of the resume content without summarizing or dropping projects**: transcribe every section, company background, project, movie/product title, bullet detail, skill item, and metric verbatim or lightly normalized for typography so the interviewer NEVER has to switch back to the original PDF during the interview.
+- **Preserve EVERY portfolio, demo, GitHub, Figma, Notion, Feishu, or personal website link**: keep all visible URLs verbatim using `[Label](https://...)` or full `https://...` URLs in `contacts`, `tags`, or `bullets` so they render as clickable links on the board. When the input is a local PDF file, also extract any embedded PDF `/URI` hyperlink annotations (e.g., behind underlined words like "作品集" or "Demo") and preserve them as `[显示名](URL)`. Never strip or omit candidate links.
 
 ### Step 2: Design the Interview Tree & Resume Annotations
 - Read [references/schema.md](./references/schema.md) for the exact JSON structure and inline markup rules.
-- Scale question count and follow-up depth to the target interview duration (default to **40 minutes** if unspecified):
-  - **15–20 min quick screen**: 4–5 question groups × 2 levels (8–10 spoken questions total), focused on deal-breakers and rapid verification.
-  - **30–40 min standard interview (default)**: 8–9 question groups × 3 levels (24–27 spoken questions total), covering key projects, metrics, risks, and transfer scenarios.
-  - **45–60 min deep-dive / final round**: 10–12 question groups × 3 levels (30–36 spoken questions total), probing architecture, unit economics, edge cases, collaboration, and leveling.
-- Include a `minutes` estimate on each question group whose sum roughly matches `meta.interviewDuration`.
+- **Strict Grounding Rule**: Ground every question, follow-up, and cheat sheet ONLY in the current candidate's resume, the provided JD, and explicitly supplied reference docs. Do NOT inject unrequested history or metrics from previous conversations.
+- **Strict 3-Phase Progression Order (No Random Jumping)**:
+  1. **Phase 1 · 开场暖场 (1 group)**: Anchored near the top summary/headline. One relaxed, natural opening question that lets the candidate walk through their main thread and career transitions.
+  2. **Phase 2 · 项目经历 · 由远及近 (Core body, chronological oldest → newest)**: When probing multiple companies or projects, ALWAYS move strictly from **earlier representative experiences to the most recent experience** (oldest → mid → latest). Never ping-pong randomly across dates or jump back and forth across the page.
+  3. **Phase 3 · 个人能力与创新 (1–2 groups)**: Anchored in core skills, methodology, independent/AI tooling, or JD-aligned innovation and scenario extension.
+- **Zero-Fluff & Natural Spoken Phrasing Rules**:
+  - **Ban generic water questions**: Never waste a main question on cliché HR filler such as "你最大的短板是什么", "最头疼的一件事是什么", "适应小团队吗", or generic salary/availability slots unless the user explicitly asks for them.
+  - **Every question must test a real decision, trade-off, causal claim, or missing proof**: Anchor directly to a concrete metric, an unsubstantiated claim, a career pivot, or a JD requirement.
+  - **Sound like a real human interviewer**: One clear point per question, 10–22 natural spoken characters, easy to read aloud in one breath. Never cram multiple clauses or stiff buzzwords (such as 杠杆、闭环、抓手、赋能、链路) into spoken questions.
+- **Scale question count to interview duration (default 40 minutes)**:
+  - **15–20 min quick screen**: 4–5 groups × 2 levels (8–10 spoken questions)
+  - **30–40 min standard interview (default)**: 7–8 groups × 3 levels (21–24 spoken questions)
+  - **45–60 min deep-dive / final round**: 9–11 groups × 3 levels (27–33 spoken questions)
+- Include a `minutes` estimate on each group whose sum matches `meta.interviewDuration`.
 - Place exact inline anchor markers (`{{anchor:q1|...}}`) and optional persistent highlight markers (`{{hl:strength:q2|...}}` or `{{hl:risk:q1|...}}`) inside the resume text.
-- Write every spoken question in crisp conversational phrasing with **zero leaks** of internal targets or desired answers; keep all private benchmarks and listen cues strictly inside each layer's `info` object.
+- Keep spoken questions zero-leak; place all private evaluation criteria, JD alignment points, and pass/warn cues inside each layer's `info` object.
 
 ### Step 3: Render the Standalone HTML Board
 - Write the JSON payload to a temporary file in the conversation's scratch directory.
