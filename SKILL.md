@@ -37,14 +37,15 @@ Turn any candidate resume (image, PDF, Markdown, or pasted text) plus optional j
 ### Step 2: Design the Interview Tree & Resume Annotations
 - Read [references/schema.md](./references/schema.md) for the exact JSON structure and inline markup rules.
 - **Strict Grounding Rule**: Ground every question, follow-up, and cheat sheet ONLY in the current candidate's resume, the provided JD, and explicitly supplied reference docs. Do NOT inject unrequested history or metrics from previous conversations.
-- **Strict 3-Phase Progression Order (No Random Jumping)**:
-  1. **Phase 1 · 开场暖场 (1 group)**: Anchored near the top summary/headline. One relaxed, natural opening question that lets the candidate walk through their main thread and career transitions.
-  2. **Phase 2 · 项目经历 · 由远及近 (Core body, chronological oldest → newest)**: When probing multiple companies or projects, ALWAYS move strictly from **earlier representative experiences to the most recent experience** (oldest → mid → latest). Never ping-pong randomly across dates or jump back and forth across the page.
-  3. **Phase 3 · 个人能力与创新 (1–2 groups)**: Anchored in core skills, methodology, independent/AI tooling, or JD-aligned innovation and scenario extension.
-- **Zero-Fluff & Natural Spoken Phrasing Rules**:
-  - **Ban generic water questions**: Never waste a main question on cliché HR filler such as "你最大的短板是什么", "最头疼的一件事是什么", "适应小团队吗", or generic salary/availability slots unless the user explicitly asks for them.
-  - **Every question must test a real decision, trade-off, causal claim, or missing proof**: Anchor directly to a concrete metric, an unsubstantiated claim, a career pivot, or a JD requirement.
-  - **Sound like a real human interviewer**: One clear point per question, 10–22 natural spoken characters, easy to read aloud in one breath. Never cram multiple clauses or stiff buzzwords (such as 杠杆、闭环、抓手、赋能、链路) into spoken questions.
+- **Strict 3-Phase Progression & Module Locality (Zero Random Jumping, Zero Cross-Page Lines)**:
+  1. **Phase 1 · 开场暖场 (1 group)**: Anchored strictly in the top header/summary. NEVER jump down to recent jobs or dates during warm-up.
+  2. **Phase 2 · 项目经历 · 由远及近、一家聊透 (Core body, chronological oldest → newest)**: Move strictly from earliest experience to most recent experience. **Finish ALL questions about one company/module before moving to the next**—NEVER scatter one company's questions across Q1, Q4, and Q6. If the most recent company needs 2 groups, place them strictly back-to-back.
+  3. **Phase 3 · 个人能力与创新 (1–2 groups)**: Anchored strictly in portfolio, skills, or research sections at the end—never jump back into earlier job entries.
+  4. **Same-Module Locality for L1/L2/L3**: All anchors (`anchorId`/`anchorIds`) within one question group MUST sit inside the **same company/section or immediately adjacent bullets** (within ~350px vertically). NEVER draw a cross-page arrow from Page 2 back up to Page 1 inside a single question!
+- **One-Point Natural Spoken Chinese (Zero Mental Translation)**:
+  - **One question = ONE single ask**: NEVER cram two questions into one sentence (e.g., never ask "是不是你自己做的，爆款选题怎么定？"—ask the first in L1, the second in L2).
+  - **Talk like a real person chatting, not reading a PPT**: 12–20 spoken characters, plain everyday words, easy to read aloud verbatim without any mental conversion. Strictly ban stiff written jargon (such as 矩阵、拉开层次、实证落地、链路、杠杆、闭环、抓手、赋能、颗粒度).
+  - **Ban generic water questions**: Never waste a main question on cliché HR filler ("最大短板是什么", "最头疼的一件事", "适应小团队吗"). Every question must probe a specific fact, decision, trade-off, or missing proof on THIS resume + JD + reference doc.
 - **Scale question count to interview duration (default 40 minutes)**:
   - **15–20 min quick screen**: 4–5 groups × 2 levels (8–10 spoken questions)
   - **30–40 min standard interview (default)**: 7–8 groups × 3 levels (21–24 spoken questions)
