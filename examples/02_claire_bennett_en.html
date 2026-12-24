@@ -742,6 +742,15 @@
   .dot.bench  { background: #2563EB; }
   .dot.pass   { background: #10B981; }
   .dot.warn   { background: #EF4444; }
+  .dot.probe  { background: #D97706; }
+  .pop-probe {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 8px;
+    padding: 7px 9px;
+    margin-top: 2px;
+    color: #92400E;
+  }
   .pop-text {
     color: #1F2937;
   }
@@ -1467,7 +1476,7 @@ const BOARD_DATA = {
       focusStatus: (i, total, stage, d, max) => `Q${i + 1} / ${total} · ${stage} · 第 ${d}/${max} 层`,
       l1Badge: i => `Q${i + 1} · 第 1 层主问`,
       l2Badge: "第 2 层 · 深挖追问",
-      l3Badge: "第 3 层 · 底线/延伸",
+      l3Badge: "第 3 层 · 压测/迁移",
       overviewBadge: (i, stage) => `Q${i + 1} · ${stage || "主问"}`,
       overviewHint: n => `共 ${n} 层追问 · 点击聚焦`,
       expandBtn: n => `+ 展开第 ${n} 层追问`,
@@ -1481,6 +1490,7 @@ const BOARD_DATA = {
       popBench: "参考标尺与数据",
       popPass: "过关听感",
       popWarn: "警报信号",
+      popProbe: "打太极补刀",
       popEmpty: "暂无额外小抄",
       zoomOutTitle: "缩小",
       zoomResetTitle: "点击复位视角",
@@ -1522,6 +1532,7 @@ const BOARD_DATA = {
       popBench: "Benchmark & Context",
       popPass: "Strong Signal",
       popWarn: "Red Flag",
+      popProbe: "If Vague / Dodge",
       popEmpty: "No notes",
       zoomOutTitle: "Zoom out",
       zoomResetTitle: "Reset view",
@@ -1563,6 +1574,7 @@ const BOARD_DATA = {
       popBench: "Referencia y contexto",
       popPass: "Señal positiva",
       popWarn: "Señal de alerta",
+      popProbe: "Si evade / generaliza",
       popEmpty: "Sin notas",
       zoomOutTitle: "Alejar",
       zoomResetTitle: "Restablecer vista",
@@ -2195,6 +2207,9 @@ const BOARD_DATA = {
     if (info && info.warnCue) {
       rows.push(`<div class="pop-item"><div class="pop-label"><span class="dot warn"></span>${T.popWarn}</div><div class="pop-text">${escapeHtml(info.warnCue)}</div></div>`);
     }
+    if (info && info.counterProbe) {
+      rows.push(`<div class="pop-item"><div class="pop-label"><span class="dot probe"></span>${T.popProbe}</div><div class="pop-text pop-probe">${escapeHtml(info.counterProbe)}</div></div>`);
+    }
     popBody.innerHTML = rows.join("") || `<div class="pop-item">${T.popEmpty}</div>`;
 
     infoPopover.classList.add("open");
@@ -2468,6 +2483,11 @@ const BOARD_DATA = {
   let lastPinchDist = 0;
 
   document.addEventListener("selectstart", (e) => e.preventDefault());
+
+  viewport.addEventListener("dblclick", (e) => {
+    if (e.target.closest("a, #resume-sheet, .sticky-note, .verdict-card, .info-btn, #info-popover")) return;
+    btnOverview.click();
+  });
 
   viewport.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;

@@ -69,7 +69,8 @@ The renderer script (`scripts/render_board.py`) accepts a single UTF-8 JSON file
             "anchor": "简历显示新用户次留从 7.2% 提升至 12.8%，明显低于常规原生应用基准。",
             "benchmark": "原生娱乐应用常规次留约 28% 至 35%，网页端与商店 App 留存漏斗差异明显。",
             "passCue": "坦诚说明载体形态和流量来源，清楚讲出拉升 5 个百分点的具体产品改动。",
-            "warnCue": "回避产品载体与流量质量，把短期落地页转化直接等同于长线留存能力。"
+            "warnCue": "回避产品载体与流量质量，把短期落地页转化直接等同于长线留存能力。",
+            "counterProbe": "如果对方一直说“我们团队优化了漏斗”，顺嘴追问：这里面哪两步改动是你亲手定下来的？"
           }
         },
         {
@@ -133,5 +134,6 @@ You can embed markers and clickable links inside ANY `resume` text field (`subti
   - `45–60 分钟`: 9–11 groups × 3 levels (27–33 questions)
 - `question.anchorId` / `question.anchorIds`: Primary resume anchor(s) circled in crimson for **Level 1 specifically** — MUST match the exact fact Level 1 asks about (never put a Level 2 or Level 3 phrase on Level 1's anchor).
 - `level.anchorId` / `level.anchorIds` (required whenever L2/L3 probes a different or additional resume phrase): Whenever a follow-up layer probes a **different** resume phrase—or when one layer touches **multiple** phrases—specify `anchorId` or `anchorIds: ["a", "b"]` on that level. Level 2 draws cobalt-blue circles & arrows; Level 3 draws plum-purple circles & arrows, and the camera automatically frames all active anchors together.
-- `question.levels`: Ordered `[1, 2, 3]` (2 levels for 15–20 min quick screens).
+- `level.info`: Private cheat-sheet fields shown only inside the `i` popover: `anchor`, `benchmark`, `passCue`, `warnCue`, and optional `counterProbe` (one-line natural follow-up if the candidate dodges, hides behind "we", or answers vaguely).
+- `question.levels`: Ordered `[1, 2, 3]` (2 levels for 15–20 min quick screens), following the **Funnel Probing** progression (L1 Fact & Ownership → L2 3P / Micro-Action → L3 Counterfactual Pivot / Transfer; see [questioning_playbook.md](./questioning_playbook.md)).
 - Spoken questions: 12–20 plain spoken characters, **strictly ONE ask per sentence**, readable verbatim aloud without mental translation, zero double-barreled questions, zero written jargon or buzzwords, grounded strictly in THIS resume + provided JD + reference materials.

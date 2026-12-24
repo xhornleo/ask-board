@@ -35,7 +35,7 @@ Turn any candidate resume (image, PDF, Markdown, or pasted text) plus optional j
 - **Preserve EVERY portfolio, demo, GitHub, Figma, Notion, Feishu, or personal website link**: keep all visible URLs verbatim using `[Label](https://...)` or full `https://...` URLs in `contacts`, `tags`, or `bullets` so they render as clickable links on the board. When the input is a local PDF file, also extract any embedded PDF `/URI` hyperlink annotations (e.g., behind underlined words like "作品集" or "Demo") and preserve them as `[显示名](URL)`. Never strip or omit candidate links.
 
 ### Step 2: Design the Interview Tree & Resume Annotations
-- Read [references/schema.md](./references/schema.md) for the exact JSON structure and inline markup rules.
+- Read [references/schema.md](./references/schema.md) for the exact JSON structure and [references/questioning_playbook.md](./references/questioning_playbook.md) for the **Who/Topgrading + Behavioral Funnel + Bar Raiser + Google Pivot** questioning framework.
 - **Strict Grounding Rule**: Ground every question, follow-up, and cheat sheet ONLY in the current candidate's resume, the provided JD, and explicitly supplied reference docs. Do NOT inject unrequested history or metrics from previous conversations.
 - **Strict 3-Phase Progression & Module Locality (Zero Random Jumping, Zero Cross-Page Lines)**:
   1. **Phase 1 · 开场暖场 (1 group)**: Anchored strictly in the top header/summary. NEVER jump down to recent jobs or dates during warm-up.
@@ -56,7 +56,7 @@ Turn any candidate resume (image, PDF, Markdown, or pasted text) plus optional j
   - **Whenever Level 2 or Level 3 probes a different resume phrase (or multiple phrases), ALWAYS attach `anchorId` / `anchorIds` on that level** so expanding L2 draws cobalt-blue circles and expanding L3 draws plum-purple circles directly on the exact facts they ask about.
   - Before rendering, cross-check every level's spoken question against its anchored resume text to confirm they refer to the exact same fact.
 - Place exact inline anchor markers (`{{anchor:q1|...}}`) and optional persistent highlight markers (`{{hl:strength:q2|...}}` or `{{hl:risk:q1|...}}`) inside the resume text.
-- Keep spoken questions zero-leak; place all private evaluation criteria, JD alignment points, and pass/warn cues inside each layer's `info` object.
+- Keep spoken questions zero-leak; place all private evaluation criteria, JD alignment points, pass/warn cues, and optional `counterProbe` ("打太极补刀") phrasing inside each layer's `info` object.
 
 ### Step 3: Render the Standalone HTML Board
 - Write the JSON payload to a temporary file in the conversation's scratch directory.
