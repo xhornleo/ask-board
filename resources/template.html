@@ -1243,19 +1243,29 @@ const BOARD_DATA = __BOARD_DATA_JSON__;
     return el;
   }
 
-  /* Convert element DOM rect into World coordinates (independent of current zoom/pan) */
+  /* Measure actual rendered scale of #world even mid-CSS-transition */
+  function getLiveWorldScale() {
+    const sr = resumeSheet.getBoundingClientRect();
+    if (sr.width > 10 && resumeSheet.offsetWidth > 10) {
+      return sr.width / resumeSheet.offsetWidth;
+    }
+    return state.scale || 1;
+  }
+
+  /* Convert element DOM rect into World coordinates (exact even mid-animation) */
   function getWorldRect(el) {
     const r = el.getBoundingClientRect();
     const w = world.getBoundingClientRect();
+    const s = getLiveWorldScale();
     return {
-      left: (r.left - w.left) / state.scale,
-      top: (r.top - w.top) / state.scale,
-      right: (r.right - w.left) / state.scale,
-      bottom: (r.bottom - w.top) / state.scale,
-      width: r.width / state.scale,
-      height: r.height / state.scale,
-      cx: (r.left - w.left + r.width / 2) / state.scale,
-      cy: (r.top - w.top + r.height / 2) / state.scale
+      left: (r.left - w.left) / s,
+      top: (r.top - w.top) / s,
+      right: (r.right - w.left) / s,
+      bottom: (r.bottom - w.top) / s,
+      width: r.width / s,
+      height: r.height / s,
+      cx: (r.left - w.left + r.width / 2) / s,
+      cy: (r.top - w.top + r.height / 2) / s
     };
   }
 
@@ -1507,17 +1517,18 @@ const BOARD_DATA = __BOARD_DATA_JSON__;
 
   function getWorldClientRects(el) {
     const w = world.getBoundingClientRect();
+    const s = getLiveWorldScale();
     const raw = Array.from(el.getClientRects()).filter(r => r.width > 4 && r.height > 4);
     const list = raw.length ? raw : [el.getBoundingClientRect()];
     return list.map(r => ({
-      left: (r.left - w.left) / state.scale,
-      top: (r.top - w.top) / state.scale,
-      right: (r.right - w.left) / state.scale,
-      bottom: (r.bottom - w.top) / state.scale,
-      width: r.width / state.scale,
-      height: r.height / state.scale,
-      cx: (r.left - w.left + r.width / 2) / state.scale,
-      cy: (r.top - w.top + r.height / 2) / state.scale
+      left: (r.left - w.left) / s,
+      top: (r.top - w.top) / s,
+      right: (r.right - w.left) / s,
+      bottom: (r.bottom - w.top) / s,
+      width: r.width / s,
+      height: r.height / s,
+      cx: (r.left - w.left + r.width / 2) / s,
+      cy: (r.top - w.top + r.height / 2) / s
     }));
   }
 
