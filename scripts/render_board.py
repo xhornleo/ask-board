@@ -53,6 +53,12 @@ def validate_data(data: dict) -> list[str]:
     if lang is not None and lang not in ("zh", "en", "es"):
         errors.append(f"Unsupported meta.lang `{lang}` (expected `zh`, `en`, or `es`).")
 
+    verdict = data.get("verdict")
+    if isinstance(verdict, dict):
+        tone = verdict.get("badgeTone")
+        if tone is not None and tone not in ("recommend", "strong", "caution", "pass"):
+            errors.append(f"Invalid verdict.badgeTone `{tone}` (expected recommend/strong/caution/pass).")
+
     questions = data.get("questions", [])
     if not isinstance(questions, list) or not questions:
         errors.append("`questions` must be a non-empty list.")
@@ -73,6 +79,10 @@ def validate_data(data: dict) -> list[str]:
         side = q.get("side")
         if side is not None and side not in ("left", "right"):
             errors.append(f"Question {qid or idx} has invalid `side` `{side}` (expected `left` or `right`).")
+
+        minutes = q.get("minutes")
+        if minutes is not None and (isinstance(minutes, bool) or not isinstance(minutes, (int, float)) or minutes <= 0):
+            errors.append(f"Question {qid or idx} `minutes` must be a positive number.")
 
         anchor_id = q.get("anchorId")
         if not anchor_id:
@@ -101,6 +111,10 @@ def validate_data(data: dict) -> list[str]:
                 errors.append(f"Question {qid or idx} level #{l_idx} missing `question` text.")
             if not isinstance(lvl.get("info"), dict):
                 errors.append(f"Question {qid or idx} level #{l_idx} missing `info` dict.")
+            else:
+                cp = lvl["info"].get("counterProbe")
+                if cp is not None and not isinstance(cp, str):
+                    errors.append(f"Question {qid or idx} level #{l_idx} `info.counterProbe` must be a string.")
             lvl_aids = []
             if lvl.get("anchorId"):
                 lvl_aids.append(lvl["anchorId"])

@@ -671,6 +671,8 @@
     z-index: 900;
     width: 348px;
     max-width: calc(100vw - 28px);
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
     background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -772,6 +774,7 @@
     box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
     border-radius: 999px;
     padding: 7px 14px 7px 18px;
+    max-width: calc(100vw - 24px);
   }
   .hud-brand {
     font-size: 13px;
@@ -849,6 +852,7 @@
     box-shadow: 0 8px 28px rgba(15, 23, 42, 0.11);
     border-radius: 999px;
     padding: 7px 12px;
+    max-width: calc(100vw - 24px);
   }
   .nav-btn {
     border: none;
@@ -1309,10 +1313,11 @@ const BOARD_DATA = __BOARD_DATA_JSON__;
             </div>
           </div>
           ${v.comparison ? `<div class="verdict-comp"><strong>${T.verdictComp}</strong>${escapeHtml(v.comparison)}</div>` : ""}
+          ${(v.passRule || v.failRule) ? `
           <div class="verdict-rules">
-            <div class="verdict-rule pass-line">${escapeHtml(v.passRule || "")}</div>
-            <div class="verdict-rule fail-line">${escapeHtml(v.failRule || "")}</div>
-          </div>
+            ${v.passRule ? `<div class="verdict-rule pass-line">${escapeHtml(v.passRule)}</div>` : ""}
+            ${v.failRule ? `<div class="verdict-rule fail-line">${escapeHtml(v.failRule)}</div>` : ""}
+          </div>` : ""}
         </div>
       </div>
     `;

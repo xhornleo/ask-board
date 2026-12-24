@@ -671,6 +671,8 @@
     z-index: 900;
     width: 348px;
     max-width: calc(100vw - 28px);
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
     background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -772,6 +774,7 @@
     box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
     border-radius: 999px;
     padding: 7px 14px 7px 18px;
+    max-width: calc(100vw - 24px);
   }
   .hud-brand {
     font-size: 13px;
@@ -849,6 +852,7 @@
     box-shadow: 0 8px 28px rgba(15, 23, 42, 0.11);
     border-radius: 999px;
     padding: 7px 12px;
+    max-width: calc(100vw - 24px);
   }
   .nav-btn {
     border: none;
@@ -1026,7 +1030,7 @@ const BOARD_DATA = {
       "London / Remote",
       "4+ yrs Global PM",
       "EN / ZH / KO",
-      "SQL & Python",
+      "[Portfolio](https://demo.example.com/claire-pm)",
       "claire.demo@example.com"
     ],
     "summary": "4+ years leading global monetization, creator ecosystems, and recommendation strategy across North America, East Asia, and Southeast Asia. Known for shifting ranking objectives from clicks to revenue and retention while building full-funnel BI dashboards.",
@@ -1037,7 +1041,7 @@ const BOARD_DATA = {
           {
             "org": "Aurora Mind Labs",
             "role": "Senior Product Manager · Global Strategy (AI Character Chat)",
-            "period": "2025.04 – Present",
+            "period": "{{anchor:q1_l2|2025.04 – Present}}",
             "tags": [
               "AI Companion",
               "US & East Asia",
@@ -1117,11 +1121,13 @@ const BOARD_DATA = {
             "anchor": "Headline win: 0-to-1 leaderboard event generating $220K in 7 days.",
             "benchmark": "Check incremental net LTV vs cannibalized future spend and free-user churn.",
             "passCue": "Breaks down tier structure, regional behavior, and post-event retention stability.",
-            "warnCue": "Only quotes gross revenue without tracking whale concentration or week-2 drop-off."
+            "warnCue": "Only quotes gross revenue without tracking whale concentration or week-2 drop-off.",
+            "counterProbe": "If she keeps saying 'we designed the tiers', ask: Which exact pricing tier or reward cap did you personally own and fight for?"
           }
         },
         {
           "level": 2,
+          "anchorId": "q1_l2",
           "question": "What happened to daily revenue and D7 retention the week after it ended?",
           "info": {
             "anchor": "Tests whether the event created durable engagement or just pulled spend forward.",
@@ -1740,10 +1746,11 @@ const BOARD_DATA = {
             </div>
           </div>
           ${v.comparison ? `<div class="verdict-comp"><strong>${T.verdictComp}</strong>${escapeHtml(v.comparison)}</div>` : ""}
+          ${(v.passRule || v.failRule) ? `
           <div class="verdict-rules">
-            <div class="verdict-rule pass-line">${escapeHtml(v.passRule || "")}</div>
-            <div class="verdict-rule fail-line">${escapeHtml(v.failRule || "")}</div>
-          </div>
+            ${v.passRule ? `<div class="verdict-rule pass-line">${escapeHtml(v.passRule)}</div>` : ""}
+            ${v.failRule ? `<div class="verdict-rule fail-line">${escapeHtml(v.failRule)}</div>` : ""}
+          </div>` : ""}
         </div>
       </div>
     `;

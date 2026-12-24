@@ -671,6 +671,8 @@
     z-index: 900;
     width: 348px;
     max-width: calc(100vw - 28px);
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
     background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -772,6 +774,7 @@
     box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
     border-radius: 999px;
     padding: 7px 14px 7px 18px;
+    max-width: calc(100vw - 24px);
   }
   .hud-brand {
     font-size: 13px;
@@ -849,6 +852,7 @@
     box-shadow: 0 8px 28px rgba(15, 23, 42, 0.11);
     border-radius: 999px;
     padding: 7px 12px;
+    max-width: calc(100vw - 24px);
   }
   .nav-btn {
     border: none;
@@ -1024,6 +1028,7 @@ const BOARD_DATA = {
       "Madrid / Remoto",
       "4 años de experiencia",
       "ES / EN fluido",
+      "[Portafolio](https://demo.example.com/sofia-pm)",
       "sofia.demo@example.com"
     ],
     "summary": "Product Manager con 4 años construyendo productos móviles de contenido corto y social de 0 a 1. Especializada en conversión de consumo a interacción, modelos híbridos de monetización y analítica de eventos.",
@@ -1041,7 +1046,7 @@ const BOARD_DATA = {
               "0 a 1"
             ],
             "bullets": [
-              "Conversión de contenido a interacción: Diseñó la arquitectura del flujo principal y elevó la {{anchor:q1|{{hl:strength:q1|conversión de microdrama a chat social del 10% al 28%}}}} con +24% de tiempo en sesión.",
+              "Conversión de contenido a interacción: Diseñó la arquitectura del flujo principal y elevó la {{anchor:q1|{{hl:strength:q1|conversión de microdrama a chat social del 10% al 28%}}}} con {{anchor:q1_l2|+24% de tiempo en sesión}}.",
               "Modelo híbrido de ingresos: Implementó {{anchor:q2|{{hl:strength:q2|compras in-app, anuncios recompensados y suscripción}}}} logrando ROI 1.2 en el primer mes y 2.3% de pago.",
               "Dinámicas de retención: Lanzó clanes, misiones en pareja y rankings semanales elevando los ingresos diarios un 28%."
             ]
@@ -1099,11 +1104,13 @@ const BOARD_DATA = {
             "anchor": "Principal logro del CV: puente de consumo pasivo a interacción.",
             "benchmark": "Separar diseño emocional inteligente de popups intrusivos con recompensas vacías.",
             "passCue": "Detalla el momento exacto del cliffhanger, la entrada contextual y pruebas A/B.",
-            "warnCue": "Solo ofreció monedas gratis para forzar clics en la pestaña social."
+            "warnCue": "Solo ofreció monedas gratis para forzar clics en la pestaña social.",
+            "counterProbe": "Si responde en plural ('optimizamos el embudo'), pregunta directo: ¿Cuál fue el cambio exacto que tú propusiste y que más movió la aguja?"
           }
         },
         {
           "level": 2,
+          "anchorId": "q1_l2",
           "question": "De esos usuarios que pasaron al chat, ¿cuántos seguían activos al día 7?",
           "info": {
             "anchor": "Comprueba rigor de retención real frente a métricas de vanidad.",
@@ -1552,10 +1559,11 @@ const BOARD_DATA = {
             </div>
           </div>
           ${v.comparison ? `<div class="verdict-comp"><strong>${T.verdictComp}</strong>${escapeHtml(v.comparison)}</div>` : ""}
+          ${(v.passRule || v.failRule) ? `
           <div class="verdict-rules">
-            <div class="verdict-rule pass-line">${escapeHtml(v.passRule || "")}</div>
-            <div class="verdict-rule fail-line">${escapeHtml(v.failRule || "")}</div>
-          </div>
+            ${v.passRule ? `<div class="verdict-rule pass-line">${escapeHtml(v.passRule)}</div>` : ""}
+            ${v.failRule ? `<div class="verdict-rule fail-line">${escapeHtml(v.failRule)}</div>` : ""}
+          </div>` : ""}
         </div>
       </div>
     `;

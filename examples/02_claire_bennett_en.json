@@ -28,7 +28,7 @@
   "resume": {
     "name": "Claire Bennett",
     "subtitle": "Senior Global Product Manager · Growth & Monetization · AI & Gaming",
-    "contacts": ["London / Remote", "4+ yrs Global PM", "EN / ZH / KO", "SQL & Python", "claire.demo@example.com"],
+    "contacts": ["London / Remote", "4+ yrs Global PM", "EN / ZH / KO", "[Portfolio](https://demo.example.com/claire-pm)", "claire.demo@example.com"],
     "summary": "4+ years leading global monetization, creator ecosystems, and recommendation strategy across North America, East Asia, and Southeast Asia. Known for shifting ranking objectives from clicks to revenue and retention while building full-funnel BI dashboards.",
     "sections": [
       {
@@ -37,7 +37,7 @@
           {
             "org": "Aurora Mind Labs",
             "role": "Senior Product Manager · Global Strategy (AI Character Chat)",
-            "period": "2025.04 – Present",
+            "period": "{{anchor:q1_l2|2025.04 – Present}}",
             "tags": ["AI Companion", "US & East Asia", "Monetization & Ranking"],
             "bullets": [
               "Live Monetization Events: Led 0-to-1 leaderboard event design and iteration, generating {{anchor:q1|{{hl:strength:q1|$220K revenue in 7 days and +280% new characters}}}}.",
@@ -102,11 +102,13 @@
             "anchor": "Headline win: 0-to-1 leaderboard event generating $220K in 7 days.",
             "benchmark": "Check incremental net LTV vs cannibalized future spend and free-user churn.",
             "passCue": "Breaks down tier structure, regional behavior, and post-event retention stability.",
-            "warnCue": "Only quotes gross revenue without tracking whale concentration or week-2 drop-off."
+            "warnCue": "Only quotes gross revenue without tracking whale concentration or week-2 drop-off.",
+            "counterProbe": "If she keeps saying 'we designed the tiers', ask: Which exact pricing tier or reward cap did you personally own and fight for?"
           }
         },
         {
           "level": 2,
+          "anchorId": "q1_l2",
           "question": "What happened to daily revenue and D7 retention the week after it ended?",
           "info": {
             "anchor": "Tests whether the event created durable engagement or just pulled spend forward.",
